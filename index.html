@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#070b16">
-<title>Dankaznaet AI</title>
+<title>DankaZnaet AI</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#070b16;color:#eef4ff;font-family:Arial,sans-serif}
@@ -23,9 +23,9 @@ main{max-width:950px;margin:auto;padding:20px}
 .card small{color:#91a5c3}
 .number{font-size:25px;font-weight:bold;margin-top:9px}
 h2{font-size:20px;margin-top:28px}
-input{width:100%;padding:14px;background:#101a2d;color:white;border:1px solid #31527c;border-radius:10px;font-size:15px}
+input,select{width:100%;padding:14px;background:#101a2d;color:white;border:1px solid #31527c;border-radius:10px;font-size:15px}
 button{background:#1677ef;color:white;border:0;padding:13px 17px;border-radius:10px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
+button:disabled{opacity:.5}
 .search{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
 .search button{flex:1}
 .deal{margin-top:12px;padding:17px;background:#101a2d;border:1px solid #1d385d;border-radius:13px}
@@ -40,22 +40,24 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .notice{background:#111d31;padding:12px;border-radius:10px;color:#9eb3d1;font-size:12px;line-height:1.5;margin-top:18px}
 .history-item{padding:12px 0;border-bottom:1px solid #203653;font-size:13px;line-height:1.5}
 footer{padding:25px;color:#7489a7;text-align:center;font-size:12px}
-@media(min-width:650px){
- .stats{grid-template-columns:repeat(4,1fr)}
-}
+@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
+
 <header>
  <div class="logo">DANKA<span>ZNAET</span></div>
- <p>AI DEAL HUNTER · УМНЫЙ ПОИСК СДЕЛОК</p>
+ <p>AI DIGITAL DEAL HUNTER · ПОИСК ЦИФРОВЫХ СДЕЛОК</p>
 </header>
 
 <main>
  <section class="hero">
   <div class="tag">ARTIFICIAL INTELLIGENCE</div>
-  <h1>Находи выгодные <span class="blue">сделки</span></h1>
-  <p class="muted">DankaZnaet анализирует цены, расходы и потенциальную прибыль. Убыточные предложения автоматически отклоняются.</p>
+  <h1>Находи цифровые <span class="blue">сделки</span></h1>
+  <p class="muted">
+   DankaZnaet AI анализирует цифровые товары,
+   сравнивает цены и рассчитывает чистую прибыль.
+  </p>
  </section>
 
  <div class="stats">
@@ -73,45 +75,65 @@ footer{padding:25px;color:#7489a7;text-align:center;font-size:12px}
   </div>
   <div class="card">
    <small>Минимальная прибыль</small>
-   <div class="number good">50 ₽</div>
+   <div class="number good">10 ₽</div>
   </div>
  </div>
 
- <h2>Поиск товаров</h2>
- <input id="query" placeholder="Например: наушники, книги, телефоны">
+ <h2>Поиск цифровых товаров</h2>
+
+ <select id="category">
+  <option value="all">Все категории</option>
+  <option value="games">Игры и дополнения</option>
+  <option value="software">Программы и лицензии</option>
+  <option value="books">Электронные книги</option>
+  <option value="design">Шаблоны и дизайн</option>
+ </select>
+
+ <input id="query" placeholder="Например: игра, программа, книга">
+
  <div class="search">
-  <button onclick="searchDeals()">Найти товары</button>
+  <button onclick="searchDeals()">Искать</button>
   <button onclick="runHunter()">Запустить AI Hunter</button>
   <button onclick="resetDeals()" style="background:#263a58">Сбросить</button>
  </div>
- <p class="muted" id="status">Демонстрационный режим. Реальный поиск по сайтам пока не подключён.</p>
 
- <h2>Предложения и расчёт прибыли</h2>
+ <p class="muted" id="status">
+  Демонстрационный каталог. Реальный поиск пока не подключён.
+ </p>
+
+ <h2>Цифровые предложения</h2>
  <div id="deals"></div>
 
- <h2>История работы AI Hunter</h2>
+ <h2>История AI Hunter</h2>
  <div class="card" id="history">
   <p class="muted">Пока операций нет.</p>
  </div>
 
  <h2>Правила DankaZnaet AI</h2>
  <div class="card">
-  <p>Минимальная чистая прибыль: <b>50 ₽</b></p>
+  <p>Минимальная чистая прибыль: <b>10 ₽</b></p>
   <p>Стоимость найденной сделки: <b>50 коинов</b></p>
-  <p>Списание происходит только за подходящую уникальную сделку.</p>
-  <p>Если сделка убыточная или прибыль меньше 50 ₽ — она отклоняется.</p>
-  <p class="muted">Чистая прибыль = цена продажи − цена покупки − комиссия − доставка − прочие расходы.</p>
+  <p>Только цифровые товары.</p>
+  <p>Учитываются комиссии и дополнительные расходы.</p>
+  <p>Повторные сделки не тарифицируются повторно.</p>
+  <p class="muted">
+   Перепродажа допускается только при наличии
+   соответствующего права на передачу товара или лицензии.
+  </p>
  </div>
 
  <div class="notice">
-  Важно: это демонстрационная версия. Цены и предложения вымышлены. AI Hunter пока проверяет тестовый каталог, а не реальные площадки. Баланс коинов и история хранятся только в текущей сессии браузера. Покупки, продажи и платежи не подключены.
+  Важно: это демонстрационная версия. Все предложения вымышлены.
+  Реальные цены и права на перепродажу не проверяются.
+  Баланс и история демонстрационные. Реальный поиск,
+  покупки, продажи и платежи пока не подключены.
  </div>
 </main>
 
-<footer>© 2026 Dankaznaet AI · Demo version 2.0</footer>
+<footer>© 2026 DankaZnaet AI · Digital Demo 3.0</footer>
 
 <script>
-const MIN_PROFIT = 50;
+const MIN_PROFIT = 10;
 const DEAL_COST = 50;
 
 let balance = 100;
@@ -121,204 +143,218 @@ const historyItems = [];
 
 const products = [
  {
-  id:"headphones",
-  name:"Беспроводные наушники",
-  buy:1200,
-  sell:2000,
-  fee:200,
-  delivery:100,
-  other:0
+  id:"game1",
+  name:"Цифровая игра — пример",
+  category:"games",
+  buy:500,
+  sell:800,
+  fee:50,
+  other:40
  },
  {
-  id:"book",
-  name:"Популярная книга",
+  id:"software1",
+  name:"Лицензия программы — пример",
+  category:"software",
+  buy:300,
+  sell:500,
+  fee:30,
+  other:20
+ },
+ {
+  id:"book1",
+  name:"Электронная книга — пример",
+  category:"books",
+  buy:100,
+  sell:180,
+  fee:15,
+  other:20
+ },
+ {
+  id:"design1",
+  name:"Дизайн-шаблон — пример",
+  category:"design",
   buy:200,
-  sell:400,
-  fee:40,
-  delivery:50,
-  other:0
+  sell:350,
+  fee:25,
+  other:15
  },
  {
-  id:"accessory",
-  name:"Аксессуар для телефона",
-  buy:350,
-  sell:650,
-  fee:65,
-  delivery:50,
-  other:0
- },
- {
-  id:"loss-test",
-  name:"Тестовый убыточный товар",
+  id:"loss1",
+  name:"Убыточная цифровая сделка — тест",
+  category:"games",
   buy:2000,
   sell:1800,
-  fee:180,
-  delivery:100,
+  fee:100,
   other:0
  }
 ];
 
 function money(value){
- return value.toLocaleString("ru-RU") + " ₽";
+ return value.toLocaleString("ru-RU")+" ₽";
 }
 
-function calculateProfit(product){
- return product.sell - product.buy - product.fee -
-        product.delivery - product.other;
+function profit(product){
+ return product.sell-product.buy-product.fee-product.other;
 }
 
-function isProfitable(product){
- return calculateProfit(product) >= MIN_PROFIT;
+function categoryName(category){
+ const names={
+  games:"Игры",
+  software:"Программы",
+  books:"Электронные книги",
+  design:"Дизайн"
+ };
+ return names[category]||"Цифровой товар";
 }
 
 function updateStats(){
- document.getElementById("balance").textContent =
-  balance.toLocaleString("ru-RU");
- document.getElementById("found").textContent = foundCount;
+ document.getElementById("balance").textContent=balance;
+ document.getElementById("found").textContent=foundCount;
 }
 
-function renderDeals(list = products){
- const container = document.getElementById("deals");
- container.innerHTML = "";
+function renderDeals(list=products){
+ const container=document.getElementById("deals");
+ container.innerHTML="";
 
  if(!list.length){
-  container.innerHTML =
-   '<p class="muted">Совпадений в демонстрационном каталоге нет.</p>';
+  container.textContent="Предложений не найдено.";
   return;
  }
 
  list.forEach(product=>{
-  const profit = calculateProfit(product);
-  const profitable = isProfitable(product);
-  const alreadyCharged = chargedDeals.has(product.id);
+  const net=profit(product);
+  const good=net>=MIN_PROFIT;
+  const card=document.createElement("div");
+  card.className="deal";
 
-  const card = document.createElement("div");
-  card.className = "deal";
+  const title=document.createElement("h3");
+  title.textContent=product.name;
+  card.appendChild(title);
 
-  card.innerHTML = `
-   <h3>${product.name}</h3>
-   <div class="prices">
-    <div class="price">
-     <small>Цена покупки</small>
-     <div class="number">${money(product.buy)}</div>
-    </div>
-    <div class="price">
-     <small>Цена продажи</small>
-     <div class="number">${money(product.sell)}</div>
-    </div>
-    <div class="price">
-     <small>Комиссия</small>
-     <div>${money(product.fee)}</div>
-    </div>
-    <div class="price">
-     <small>Доставка</small>
-     <div>${money(product.delivery)}</div>
-    </div>
+  const category=document.createElement("p");
+  category.className="tag";
+  category.textContent=categoryName(product.category);
+  card.appendChild(category);
+
+  const prices=document.createElement("div");
+  prices.className="prices";
+  prices.innerHTML=`
+   <div class="price">
+    <small>Цена покупки</small>
+    <div class="number">${money(product.buy)}</div>
    </div>
-   <div class="profit ${profitable ? "good" : "bad"}">
-    Чистая прибыль: ${money(profit)}
+   <div class="price">
+    <small>Цена продажи</small>
+    <div class="number">${money(product.sell)}</div>
    </div>
-   <p class="muted">
-    ${profitable
-      ? "Предложение проходит минимальный порог прибыли."
-      : "Отклонено: прибыль меньше 50 ₽ или сделка убыточна."}
-   </p>
-   <p class="tag">
-    ${alreadyCharged
-      ? "Коины за эту сделку уже списаны"
-      : profitable
-        ? "Стоимость подтверждения: 50 коинов"
-        : "Списание коинов: 0"}
-   </p>
-  `;
+   <div class="price">
+    <small>Комиссия</small>
+    <div>${money(product.fee)}</div>
+   </div>
+   <div class="price">
+    <small>Другие расходы</small>
+    <div>${money(product.other)}</div>
+   </div>`;
+  card.appendChild(prices);
+
+  const result=document.createElement("div");
+  result.className="profit "+(good?"good":"bad");
+  result.textContent="Чистая прибыль: "+money(net);
+  card.appendChild(result);
+
+  const decision=document.createElement("p");
+  decision.className="muted";
+  decision.textContent=good
+   ?"Проходит минимальный порог прибыли."
+   :"Отклонено: чистая прибыль меньше 10 ₽.";
+  card.appendChild(decision);
+
+  const billing=document.createElement("p");
+  billing.className="tag";
+  billing.textContent=chargedDeals.has(product.id)
+   ?"Уже обработано"
+   :good?"Стоимость подтверждения: 50 коинов":"Списание: 0 коинов";
+  card.appendChild(billing);
 
   container.appendChild(card);
  });
 }
 
+function getFiltered(){
+ const q=document.getElementById("query").value.toLowerCase().trim();
+ const category=document.getElementById("category").value;
+
+ return products.filter(product=>{
+  const matchesText=product.name.toLowerCase().includes(q);
+  const matchesCategory=category==="all"||product.category===category;
+  return matchesText&&matchesCategory;
+ });
+}
+
 function searchDeals(){
- const q = document.getElementById("query")
-  .value.toLowerCase().trim();
-
- const filtered = products.filter(product=>
-  product.name.toLowerCase().includes(q)
- );
-
- renderDeals(filtered);
-
- document.getElementById("status").textContent =
-  "В демонстрационном каталоге: " + filtered.length +
-  " предложений.";
+ const list=getFiltered();
+ renderDeals(list);
+ document.getElementById("status").textContent=
+  "Предложений в демонстрационном каталоге: "+list.length;
 }
 
 function addHistory(message){
  historyItems.unshift(message);
-
- const history = document.getElementById("history");
- history.innerHTML = "";
+ const history=document.getElementById("history");
+ history.innerHTML="";
 
  historyItems.forEach(item=>{
-  const row = document.createElement("div");
-  row.className = "history-item";
-  row.textContent = item;
+  const row=document.createElement("div");
+  row.className="history-item";
+  row.textContent=item;
   history.appendChild(row);
  });
 }
 
 function runHunter(){
- const q = document.getElementById("query")
-  .value.toLowerCase().trim();
-
- const candidates = products.filter(product=>
-  product.name.toLowerCase().includes(q)
- );
+ const candidates=getFiltered();
 
  if(!candidates.length){
-  document.getElementById("status").textContent =
-   "Подходящих товаров в демонстрационном каталоге нет.";
+  document.getElementById("status").textContent=
+   "Совпадений в каталоге нет.";
   return;
  }
 
- let accepted = 0;
- let rejected = 0;
- let alreadySeen = 0;
- let noBalance = 0;
+ let accepted=0;
+ let rejected=0;
+ let repeated=0;
+ let insufficient=0;
 
  candidates.forEach(product=>{
-  const profit = calculateProfit(product);
+  const net=profit(product);
 
-  if(!isProfitable(product)){
+  if(net<MIN_PROFIT){
    rejected++;
    addHistory(
-    "Отклонено: " + product.name +
-    ". Чистая прибыль " + money(profit) +
-    " — ниже минимальных 50 ₽."
+    "Отклонено: "+product.name+
+    ". Чистая прибыль: "+money(net)+"."
    );
    return;
   }
 
   if(chargedDeals.has(product.id)){
-   alreadySeen++;
+   repeated++;
    return;
   }
 
-  if(balance < DEAL_COST){
-   noBalance++;
-   addHistory(
-    "Не подтверждено: " + product.name +
-    ". Недостаточно демонстрационных коинов."
-   );
+  if(balance<DEAL_COST){
+   insufficient++;
    return;
   }
 
-  balance -= DEAL_COST;
+  balance-=DEAL_COST;
   chargedDeals.add(product.id);
   foundCount++;
   accepted++;
 
   addHistory(
-   "Найдена подходящая сделка: " + product.name +
-   ". Чистая прибыль: " + money(profit) +
+   "Подходящая демонстрационная сделка: "+product.name+
+   ". Чистая прибыль: "+money(net)+
    ". Списано 50 коинов."
   );
  });
@@ -326,18 +362,18 @@ function runHunter(){
  updateStats();
  renderDeals(candidates);
 
- document.getElementById("status").textContent =
-  "Проверка завершена. Подходящих новых сделок: " + accepted +
-  ". Отклонено: " + rejected +
-  ". Уже обработано: " + alreadySeen +
-  ". Не хватило коинов: " + noBalance +
-  ".";
+ document.getElementById("status").textContent=
+  "Проверка завершена. Новых подходящих сделок: "+accepted+
+  ". Отклонено: "+rejected+
+  ". Уже обработано: "+repeated+
+  ". Недостаточно коинов: "+insufficient+".";
 }
 
 function resetDeals(){
- document.getElementById("query").value = "";
+ document.getElementById("query").value="";
+ document.getElementById("category").value="all";
  renderDeals(products);
- document.getElementById("status").textContent =
+ document.getElementById("status").textContent=
   "Показан весь демонстрационный каталог.";
 }
 
