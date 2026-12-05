@@ -23,24 +23,31 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Download RSS feeds
         run: |
-          mkdir -p data
-          curl -fLsS https://itch.io/feed/new.xml -o data/new.xml
-          curl -fLsS https://itch.io/feed/sales.xml -o data/sales.xml
+          curl -fLsS https://itch.io/feed/new.xml -o /tmp/new.xml
+          curl -fLsS https://itch.io/feed/sales.xml -o /tmp/sales.xml
 
       - name: Save updated feeds
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+          git fetch origin "$GITHUB_REF_NAME"
+          git reset --hard "origin/$GITHUB_REF_NAME"
+
+          mkdir -p data
+          cp /tmp/new.xml data/new.xml
+          cp /tmp/sales.xml data/sales.xml
+
           git add data/new.xml data/sales.xml
 
           if ! git diff --cached --quiet; then
             git commit -m "Update itch.io RSS feeds"
-
-            git pull --rebase origin "$GITHUB_REF_NAME"
-
             git push origin "HEAD:$GITHUB_REF_NAME"
+          else
+            echo "RSS feeds have not changed."
           fi
