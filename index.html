@@ -4,418 +4,559 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070d1c">
 <title>DankaZnaet AI</title>
 <style>
 :root {
-  --bg:#070b16;
-  --panel:#101a2d;
-  --panel2:#0c1425;
-  --blue:#168cff;
-  --cyan:#00d9ff;
+  --bg:#070d1c;
+  --panel:#101b31;
+  --panel2:#142440;
+  --blue:#2588ff;
+  --cyan:#39d9ff;
   --text:#edf5ff;
-  --muted:#91a5c3;
-  --border:#1d3454;
-  --green:#35e6a1;
-  --red:#ff667d;
+  --muted:#91a5c2;
+  --green:#35d49a;
+  --red:#ff657c;
+  --border:#263b5d;
 }
-* { box-sizing:border-box; }
+* {box-sizing:border-box}
 body {
   margin:0;
-  background:radial-gradient(circle at top,#10264a 0,#070b16 48%);
+  background:radial-gradient(circle at top,#142b50 0,#070d1c 48%);
   color:var(--text);
-  font-family:Arial,sans-serif;
+  font-family:Arial,Helvetica,sans-serif;
   min-height:100vh;
 }
 header {
-  padding:22px 16px;
-  border-bottom:1px solid var(--border);
-  background:#080f1de8;
-  position:sticky;
-  top:0;
-  z-index:5;
-  backdrop-filter:blur(12px);
-}
-.header-inner {
-  max-width:1100px;
-  margin:auto;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
+  padding:24px 16px 18px;
+  text-align:center;
 }
 .logo {
-  font-size:22px;
+  font-size:29px;
   font-weight:900;
-  letter-spacing:1px;
+  letter-spacing:2px;
+  color:#fff;
+  text-shadow:0 0 18px #2588ff;
 }
-.logo span { color:var(--cyan); }
-.balance {
-  background:#102846;
-  border:1px solid #1768a5;
-  border-radius:12px;
-  padding:10px 13px;
-  font-size:14px;
-}
-main {
-  max-width:1100px;
-  margin:26px auto;
-  padding:0 15px 50px;
-}
-.hero {
-  text-align:center;
-  padding:35px 15px;
-}
-.hero h1 {
-  font-size:clamp(28px,6vw,46px);
-  margin:0 0 12px;
-}
-.hero h1 span {
-  color:var(--cyan);
-  text-shadow:0 0 20px #00aaff77;
-}
-.hero p {
-  color:var(--muted);
-  line-height:1.6;
-  max-width:650px;
-  margin:auto;
-}
+.logo span {color:var(--cyan)}
+.subtitle {color:var(--muted);font-size:13px;margin-top:8px}
+.container {width:min(1050px,94%);margin:0 auto 40px}
 .panel {
-  background:linear-gradient(145deg,#111e34,#0b1425);
+  background:linear-gradient(145deg,rgba(20,36,64,.96),rgba(12,23,42,.96));
   border:1px solid var(--border);
-  border-radius:18px;
-  padding:20px;
-  margin-bottom:18px;
-  box-shadow:0 10px 35px #0003;
+  border-radius:17px;
+  padding:17px;
+  margin-bottom:15px;
+  box-shadow:0 10px 35px #0005;
 }
-.panel h2 {
-  margin:0 0 15px;
-  font-size:19px;
-}
-.controls {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-}
-input,select,button,textarea {
-  width:100%;
-  border-radius:11px;
-  border:1px solid #294466;
-  padding:13px;
-  background:#091326;
-  color:var(--text);
-  font-size:14px;
-}
-input::placeholder,textarea::placeholder { color:#7186a5; }
-button {
-  background:linear-gradient(100deg,#0878ed,#00a9e8);
-  border:0;
-  font-weight:700;
-  cursor:pointer;
-  transition:.2s;
-}
-button:hover { filter:brightness(1.15); }
-button:disabled { opacity:.55; cursor:wait; }
-.secondary {
-  background:#142943;
-  border:1px solid #315477;
-}
-.status {
-  margin-top:14px;
-  padding:12px;
-  border-radius:10px;
-  background:#0a1d30;
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.5;
-}
-.status.ok { color:var(--green); }
-.status.error { color:var(--red); }
+h2 {font-size:18px;margin:0 0 13px}
+h3 {font-size:16px;margin:0 0 9px}
+.muted {color:var(--muted);font-size:13px;line-height:1.5}
 .stats {
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:12px;
-  margin-bottom:18px;
+  gap:10px;
 }
 .stat {
-  background:#101c30;
+  background:#0a1427;
   border:1px solid var(--border);
-  border-radius:14px;
-  padding:16px;
+  border-radius:12px;
+  padding:13px 8px;
+  text-align:center;
 }
-.stat small {
-  color:var(--muted);
-  display:block;
-  margin-bottom:8px;
-}
-.stat strong { font-size:22px; }
-.deals {
+.stat strong {display:block;font-size:23px;color:var(--cyan)}
+.stat small {display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.controls {
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:14px;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
 }
-.deal {
-  background:linear-gradient(145deg,#111e33,#0b1424);
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:16px;
+input,select {
+  width:100%;
   min-width:0;
-  animation:appear .3s ease;
+  background:#081326;
+  color:var(--text);
+  border:1px solid #345078;
+  border-radius:10px;
+  padding:12px;
+  font-size:14px;
+  outline:none;
 }
-@keyframes appear {
-  from { opacity:0; transform:translateY(7px); }
-  to { opacity:1; transform:translateY(0); }
+input:focus,select:focus {border-color:var(--cyan)}
+button {
+  background:linear-gradient(100deg,#1769df,#168fc9);
+  color:white;
+  border:0;
+  border-radius:10px;
+  padding:12px 15px;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
 }
-.deal h3 {
-  margin:0 0 9px;
-  font-size:17px;
-  overflow-wrap:anywhere;
+button:disabled {opacity:.5;cursor:wait}
+button.secondary {background:#203653;border:1px solid #3b587d}
+button.small {padding:9px 11px;font-size:12px}
+button.full {width:100%}
+.feed-info {margin-top:11px;font-size:12px;color:var(--muted)}
+.status {margin-top:10px;color:var(--cyan);font-size:13px;line-height:1.5}
+.project-list {display:grid;gap:12px}
+.project {
+  display:grid;
+  grid-template-columns:90px 1fr;
+  gap:13px;
+  padding:12px;
+  background:#0a1529;
+  border:1px solid var(--border);
+  border-radius:13px;
 }
-.deal p {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.5;
-  overflow-wrap:anywhere;
+.project img {
+  width:90px;height:90px;object-fit:cover;
+  border-radius:9px;background:#172b48;
 }
+.project h3 {line-height:1.35;overflow-wrap:anywhere}
+.project p {
+  margin:7px 0;
+  color:#aebed4;
+  font-size:12px;
+  line-height:1.45;
+}
+.tags {display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .tag {
   display:inline-block;
-  background:#102b49;
-  color:#65caff;
-  border:1px solid #1c5682;
-  padding:5px 8px;
-  border-radius:7px;
-  font-size:11px;
-  margin:0 5px 8px 0;
+  background:#19365a;
+  color:#b9e8ff;
+  border:1px solid #2b527d;
+  border-radius:20px;
+  padding:4px 8px;
+  font-size:10px;
 }
-.price {
-  font-size:19px;
-  font-weight:800;
+.tag.green {background:#103b34;color:#8ff0ca;border-color:#246c59}
+.tag.orange {background:#45351b;color:#ffda91;border-color:#80612b}
+.project-actions {display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.project-actions button {flex:1}
+.empty {text-align:center;padding:30px 12px;color:var(--muted)}
+.hidden {display:none!important}
+hr {border:0;border-top:1px solid var(--border);margin:15px 0}
+.report-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.info-card {
+  background:#091529;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:11px;
+  min-width:0;
+}
+.info-card small {display:block;color:var(--muted);font-size:11px;margin-bottom:6px}
+.info-card strong {font-size:14px;overflow-wrap:anywhere}
+.score-wrap {
+  background:#091529;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:13px;
   margin:12px 0;
 }
-.deal a {
-  color:var(--cyan);
-  text-decoration:none;
+.score-number {font-size:30px;font-weight:900;color:var(--cyan)}
+.progress {height:8px;background:#263a56;border-radius:20px;overflow:hidden;margin-top:9px}
+.progress div {height:100%;background:linear-gradient(90deg,#1769df,#39d9ff);width:0}
+label {display:block;color:var(--muted);font-size:12px;margin:11px 0 6px}
+.result-box {
+  background:#091529;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:13px;
+  margin-top:12px;
+  line-height:1.6;
   font-size:13px;
 }
-.deal a:hover { text-decoration:underline; }
-.analyze {
-  margin-top:13px;
-  padding:11px;
-}
-.empty {
-  color:var(--muted);
-  text-align:center;
-  padding:28px 10px;
-  grid-column:1/-1;
-  line-height:1.6;
-}
+.result-box strong {color:var(--cyan)}
+.good {color:var(--green)}
+.bad {color:var(--red)}
 .history-item {
+  padding:10px 0;
   border-bottom:1px solid var(--border);
-  padding:12px 0;
   font-size:13px;
   line-height:1.5;
 }
-.history-item:last-child { border:0; }
-.notice {
-  font-size:12px;
-  color:var(--muted);
-  line-height:1.6;
-}
+.history-item:last-child {border-bottom:0}
 footer {
   text-align:center;
-  color:#7186a5;
-  padding:20px;
-  font-size:12px;
+  color:#7288a7;
+  font-size:11px;
+  line-height:1.6;
+  padding:8px 15px 30px;
 }
-@media(max-width:650px) {
-  .controls,.deals { grid-template-columns:1fr; }
-  .stats { grid-template-columns:1fr 1fr; }
-  .stats .stat:last-child { grid-column:1/-1; }
-  .header-inner { align-items:flex-start; }
-  .logo { font-size:18px; }
+a {color:var(--cyan);overflow-wrap:anywhere}
+.modal-bg {
+  position:fixed;inset:0;background:#000b;
+  display:none;align-items:flex-start;justify-content:center;
+  padding:18px 10px;overflow:auto;z-index:10;
+}
+.modal-bg.open {display:flex}
+.modal {
+  width:min(680px,100%);
+  background:#101d34;
+  border:1px solid #345078;
+  border-radius:17px;
+  padding:17px;
+  margin:auto;
+}
+.modal-head {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.close {background:#263b5b;padding:8px 12px}
+@media(max-width:600px) {
+  .stats {grid-template-columns:repeat(3,1fr)}
+  .stat strong {font-size:19px}
+  .controls,.report-grid {grid-template-columns:1fr}
+  .project {grid-template-columns:72px 1fr;gap:10px}
+  .project img {width:72px;height:72px}
+  .project-actions button {flex:1 1 100%}
 }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="header-inner">
-    <div class="logo">DANKA<span>ZNAET</span> AI</div>
-    <div class="balance">🪙 Баланс: <strong id="balance">100</strong></div>
-  </div>
+  <div class="logo">DANKA<span>ZNAET</span> AI</div>
+  <div class="subtitle">Интеллектуальный анализ цифровых проектов</div>
 </header>
 
-<main>
-  <section class="hero">
-    <h1>AI <span>Deal Hunter</span></h1>
-    <p>Поиск цифровых продуктов, изучение цен и предварительный анализ потенциально интересных предложений.</p>
-  </section>
+<main class="container">
 
-  <section class="stats">
-    <div class="stat">
-      <small>Баланс демо-коинов</small>
-      <strong id="balanceStat">100</strong>
+  <section class="panel">
+    <h2>Мой кабинет</h2>
+    <div class="stats">
+      <div class="stat">
+        <strong id="balance">100</strong>
+        <small>Демо-коины</small>
+      </div>
+      <div class="stat">
+        <strong id="projectCount">0</strong>
+        <small>Загружено проектов</small>
+      </div>
+      <div class="stat">
+        <strong id="analyzedCount">0</strong>
+        <small>Анализов</small>
+      </div>
     </div>
-    <div class="stat">
-      <small>Найдено проектов</small>
-      <strong id="foundCount">0</strong>
-    </div>
-    <div class="stat">
-      <small>Проверено кандидатов</small>
-      <strong id="checkedCount">0</strong>
-    </div>
+    <p class="muted" style="margin-bottom:0">
+      Коины сейчас демонстрационные. Оплата, покупка и продажа товаров не подключены.
+      В этой версии коины не списываются.
+    </p>
   </section>
 
   <section class="panel">
-    <h2>Настройки поиска</h2>
+    <h2>Поиск проектов</h2>
     <div class="controls">
       <select id="feedSelect">
         <option value="new">Новые проекты itch.io</option>
-        <option value="sales">Распродажи itch.io</option>
+        <option value="sales">Проекты из RSS распродаж</option>
       </select>
-      <select id="categoryFilter">
+      <select id="categorySelect">
         <option value="all">Все категории</option>
         <option value="game">Инди-игры</option>
         <option value="asset">Графика и игровые ассеты</option>
         <option value="software">Программы и инструменты</option>
       </select>
       <input id="searchInput" type="search" placeholder="Поиск по названию...">
-      <button id="searchButton" onclick="loadFeed()">Найти проекты</button>
+      <button id="loadButton">Загрузить проекты</button>
     </div>
-    <div class="status" id="status">
-      Источник: публичная RSS-лента itch.io. Нажми «Найти проекты».
+    <div class="feed-info">
+      Источники обновляются GitHub Actions примерно каждые 6 часов.
     </div>
-    <p class="notice">
-      Данные загружаются из публичной ленты. Если браузер заблокирует запрос из-за CORS, сайт покажет сообщение об ошибке. Это ограничение браузера, а не ошибка твоего аккаунта.
-    </p>
+    <div class="status" id="status">Нажми «Загрузить проекты».</div>
   </section>
 
   <section class="panel">
     <h2>Найденные проекты</h2>
-    <div class="notice" id="feedInfo">Пока данные не загружены.</div>
-    <div class="deals" id="deals">
-      <div class="empty">Нажми «Найти проекты», чтобы загрузить реальные записи из itch.io.</div>
+    <p class="muted">
+      Это реальные записи RSS itch.io. Они ещё не являются подтверждёнными выгодными сделками.
+    </p>
+    <div id="projectList" class="project-list">
+      <div class="empty">Здесь появятся проекты из RSS.</div>
     </div>
   </section>
 
   <section class="panel">
     <h2>История анализа</h2>
-    <div id="history">
-      <div class="notice">История пока пустая.</div>
-    </div>
-    <button class="secondary" style="margin-top:14px" onclick="clearHistory()">Очистить историю</button>
+    <div id="historyList" class="muted">Пока анализов нет.</div>
+    <hr>
+    <button class="secondary small" id="clearHistoryButton">Очистить историю анализов</button>
   </section>
 
   <section class="panel">
-    <h2>Правила DankaZnaet AI</h2>
-    <p class="notice">
-      • Поиск проектов и просмотр цен бесплатны в этой версии.<br>
-      • За обычный просмотр RSS-кандидата коины не списываются.<br>
-      • Для подтверждения сделки нужно проверить цену покупки, реальную возможность перепродажи, цену продажи, комиссии и другие расходы.<br>
-      • Минимальная чистая прибыль для будущей квалификации сделки — 10 ₽.<br>
-      • Перепродажа цифрового товара возможна только при наличии соответствующего права по лицензии и правилам площадки.<br>
-      • Покупки, продажи и платежи в этой демонстрационной версии отключены.
+    <h2>Как работает анализ</h2>
+    <p class="muted">
+      Сервис проверяет название, описание, категорию, наличие цены и ссылку на проект.
+      Затем рассчитывает оценку полноты информации от 0 до 100.
+    </p>
+    <p class="muted">
+      Это автоматический анализ по правилам, а не нейросеть. Для подтверждения сделки
+      нужны проверенная цена покупки, реальная цена продажи, комиссии и разрешение
+      лицензии на перепродажу.
     </p>
   </section>
+
 </main>
 
-<footer>DankaZnaet AI · Demo version · Public itch.io RSS</footer>
+<footer>
+  DankaZnaet AI · Демонстрационная версия<br>
+  Данные RSS не подтверждают наличие рынка перепродажи.<br>
+  Всегда проверяй лицензию и правила площадки перед любыми действиями.
+</footer>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>Подробный анализ</h2>
+      <button class="close" id="closeModal">Закрыть</button>
+    </div>
+    <div id="reportContent"></div>
+  </div>
+</div>
 
 <script>
-const STORAGE_KEY = "dankaznaet_v5";
+"use strict";
+
+/* ---------------- НАСТРОЙКИ ---------------- */
 
 const FEEDS = {
   new: "./data/new.xml",
   sales: "./data/sales.xml"
 };
 
-let state = loadState();
-let projects = [];
+const STORAGE_KEY = "dankaznaet_v6";
+const OLD_STORAGE_KEYS = [
+  "dankaznaet_v5",
+  "dankaznaet_v4",
+  "dankaznaet_v31"
+];
+
+const MIN_PROFIT_RUB = 10;
+
+/* ---------------- СОХРАНЕНИЕ ДАННЫХ ---------------- */
+
+function defaultState() {
+  return {
+    balance: 100,
+    history: [],
+    analyzed: []
+  };
+}
 
 function loadState() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    if (saved && typeof saved === "object") {
-      return {
-        balance: Number.isFinite(saved.balance) ? saved.balance : 100,
-        history: Array.isArray(saved.history) ? saved.history : [],
-        checked: Array.isArray(saved.checked) ? saved.checked : []
+  const keys = [STORAGE_KEY, ...OLD_STORAGE_KEYS];
+
+  for (const key of keys) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) continue;
+
+      const saved = JSON.parse(raw);
+      if (!saved || typeof saved !== "object") continue;
+
+      const state = {
+        balance: Number.isFinite(Number(saved.balance))
+          ? Number(saved.balance)
+          : 100,
+        history: Array.isArray(saved.historyItems)
+          ? saved.historyItems
+          : Array.isArray(saved.history)
+            ? saved.history
+            : [],
+        analyzed: Array.isArray(saved.analyzed)
+          ? saved.analyzed
+          : Array.isArray(saved.checked)
+            ? saved.checked
+            : []
       };
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      return state;
+    } catch (error) {
+      console.warn("Не удалось прочитать сохранение:", error);
     }
-  } catch (e) {}
-  return { balance:100, history:[], checked:[] };
+  }
+
+  return defaultState();
 }
+
+let state = loadState();
+let projects = [];
+let currentProject = null;
 
 function saveState() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  } catch (e) {
-    setStatus("Не удалось сохранить данные в браузере.", "error");
+  } catch (error) {
+    setStatus("Не удалось сохранить данные в браузере. Проверь свободное место.");
   }
-  updateStats();
 }
 
 function updateStats() {
-  document.getElementById("balance").textContent = state.balance;
-  document.getElementById("balanceStat").textContent = state.balance;
-  document.getElementById("foundCount").textContent = projects.length;
-  document.getElementById("checkedCount").textContent = state.checked.length;
-  renderHistory();
+  document.getElementById("balance").textContent =
+    Math.max(0, Math.floor(state.balance));
+
+  document.getElementById("projectCount").textContent = projects.length;
+
+  document.getElementById("analyzedCount").textContent =
+    state.analyzed.length;
 }
 
-function setStatus(message, type="") {
-  const el = document.getElementById("status");
-  el.textContent = message;
-  el.className = "status " + type;
+/* ---------------- ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ---------------- */
+
+function setStatus(message) {
+  document.getElementById("status").textContent = message;
 }
 
-function safeText(value) {
-  return String(value || "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
-  })[char]);
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, function(char) {
+    const map = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    };
+    return map[char];
+  });
 }
 
-function getText(parent, selector) {
-  const el = parent.querySelector(selector);
-  return el ? el.textContent.trim() : "";
+function safeURL(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol === "https:" || url.protocol === "http:") {
+      return url.href;
+    }
+  } catch (error) {}
+  return "";
 }
 
-function getImage(item, description) {
-  const media = item.getElementsByTagNameNS("*", "content")[0];
-  if (media && media.getAttribute("url")) return media.getAttribute("url");
+function getText(element, selector) {
+  const found = element.querySelector(selector);
+  return found ? found.textContent.trim() : "";
+}
+
+function getNamespaceText(element, namespace, name) {
+  const found = element.getElementsByTagNameNS(namespace, name);
+  return found.length ? found[0].textContent.trim() : "";
+}
+
+function cleanDescription(html) {
+  const doc = new DOMParser().parseFromString(
+    String(html || ""),
+    "text/html"
+  );
+  return (doc.body.textContent || "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function getImage(item) {
+  const media = item.getElementsByTagNameNS(
+    "http://search.yahoo.com/mrss/",
+    "content"
+  );
+
+  if (media.length) {
+    const url = safeURL(media[0].getAttribute("url"));
+    if (url) return url;
+  }
+
+  const thumbnail = item.getElementsByTagNameNS(
+    "http://search.yahoo.com/mrss/",
+    "thumbnail"
+  );
+
+  if (thumbnail.length) {
+    const url = safeURL(thumbnail[0].getAttribute("url"));
+    if (url) return url;
+  }
 
   const enclosure = item.querySelector("enclosure");
-  if (enclosure && enclosure.getAttribute("url")) {
-    return enclosure.getAttribute("url");
+  if (enclosure) {
+    const url = safeURL(enclosure.getAttribute("url"));
+    if (url && /\.(jpg|jpeg|png|webp)(\?|$)/i.test(url)) return url;
   }
 
-  const match = description.match(/<img[^>]+src=["']([^"']+)["']/i);
-  return match ? match[1] : "";
-}
+  const description = getText(item, "description");
+  const parsed = new DOMParser().parseFromString(
+    description,
+    "text/html"
+  );
+  const image = parsed.querySelector("img");
 
-function getPrice(text) {
-  const clean = text.replace(/&nbsp;/g, " ");
-
-  if (/\bfree\b|бесплатно/i.test(clean)) {
-    return "Бесплатно";
+  if (image) {
+    const url = safeURL(image.getAttribute("src"));
+    if (url) return url;
   }
 
-  const match = clean.match(/(?:US\$|USD\s*)?\$\s?\d+(?:[.,]\d{1,2})?|€\s?\d+(?:[.,]\d{1,2})?|£\s?\d+(?:[.,]\d{1,2})?/i);
-
-  return match ? match[0].trim() : "Цена не указана в RSS";
+  return "";
 }
 
-function classifyProject(title, description, categories) {
-  const text = (title + " " + description + " " + categories).toLowerCase();
+/* ---------------- ЦЕНЫ ---------------- */
 
-  if (/asset|sprite|texture|font|music|sound|sfx|model|tileset|график|музык|ассет/i.test(text)) {
+function parsePrice(text) {
+  const source = String(text || "");
+
+  if (/\bfree\b|бесплатно/i.test(source)) {
+    return {
+      display: "Бесплатно",
+      amount: 0,
+      currency: null,
+      known: true
+    };
+  }
+
+  const patterns = [
+    {currency:"USD", regex:/(?:US\$|\$)\s*(\d+(?:[.,]\d{1,2})?)/i},
+    {currency:"EUR", regex:/(?:€\s*(\d+(?:[.,]\d{1,2})?)|(\d+(?:[.,]\d{1,2})?)\s*€)/i},
+    {currency:"GBP", regex:/(?:£\s*(\d+(?:[.,]\d{1,2})?)|(\d+(?:[.,]\d{1,2})?)\s*£)/i},
+    {currency:"RUB", regex:/(?:₽\s*(\d+(?:[.,]\d{1,2})?)|(\d+(?:[.,]\d{1,2})?)\s*₽)/i}
+  ];
+
+  for (const pattern of patterns) {
+    const match = source.match(pattern.regex);
+    if (match) {
+      const rawNumber = match[1] || match[2];
+      const amount = Number(rawNumber.replace(",", "."));
+
+      if (Number.isFinite(amount)) {
+        return {
+          display: amount + " " + pattern.currency,
+          amount,
+          currency: pattern.currency,
+          known: true
+        };
+      }
+    }
+  }
+
+  return {
+    display: "Не определена",
+    amount: null,
+    currency: null,
+    known: false
+  };
+}
+
+/* ---------------- КАТЕГОРИИ И ОЦЕНКА ---------------- */
+
+function detectCategory(title, description, categories) {
+  const text = (
+    title + " " + description + " " + categories
+  ).toLowerCase();
+
+  if (
+    /asset|sprite|texture|model|3d|font|icon|graphic|pixel art|sound effect|music pack|game art|tileset|шрифт|текстур|модель|график|музык|ассет/i.test(text)
+  ) {
     return "asset";
   }
 
-  if (/software|tool|plugin|utility|editor|program|программ|инструмент/i.test(text)) {
+  if (
+    /software|tool|plugin|utility|editor|application|program|app|script|developer tool|программ|инструмент|редактор|плагин/i.test(text)
+  ) {
     return "software";
   }
 
@@ -423,215 +564,508 @@ function classifyProject(title, description, categories) {
 }
 
 function categoryName(category) {
-  if (category === "asset") return "Графика и ассеты";
-  if (category === "software") return "Программы и инструменты";
-  return "Инди-игра";
+  const names = {
+    game: "Инди-игра",
+    asset: "Графика и ассеты",
+    software: "Программы и инструменты"
+  };
+  return names[category] || "Не определено";
 }
 
+function calculateScore(project) {
+  let score = 0;
+
+  if (project.title && project.title.length >= 5) score += 15;
+  if (project.description && project.description.length >= 80) score += 25;
+  else if (project.description && project.description.length >= 20) score += 12;
+
+  if (project.price.known) score += 20;
+  if (project.category) score += 15;
+  if (project.link) score += 15;
+  if (project.image) score += 10;
+
+  return Math.min(100, score);
+}
+
+/* ---------------- ЗАГРУЗКА RSS ---------------- */
+
 function parseRSS(xmlText) {
-  const parser = new DOMParser();
-  const xml = parser.parseFromString(xmlText, "text/xml");
+  const xml = new DOMParser().parseFromString(
+    xmlText,
+    "application/xml"
+  );
 
   if (xml.querySelector("parsererror")) {
-    throw new Error("Не удалось разобрать XML-ленту.");
+    throw new Error("Файл RSS имеет неправильный формат.");
   }
 
-  const items = Array.from(xml.getElementsByTagName("item"));
+  const items = Array.from(xml.querySelectorAll("item"));
 
   return items.map((item, index) => {
-    const title = getText(item, "title") || "Проект без названия";
-    const link = getText(item, "link");
-    const description = getText(item, "description");
-    const categories = Array.from(item.getElementsByTagName("category"))
-      .map(el => el.textContent.trim())
-      .join(", ");
-
-    const price = getPrice(
-      title + " " + description + " " + categories
+    const title = getText(item, "title") || "Без названия";
+    const link = safeURL(getText(item, "link"));
+    const rawDescription = getText(item, "description");
+    const contentEncoded = getNamespaceText(
+      item,
+      "http://purl.org/rss/1.0/modules/content/",
+      "encoded"
     );
 
-    const image = getImage(item, description);
-    const date = getText(item, "pubDate");
-    const id = link || (title + "-" + index);
+    const descriptionHTML = contentEncoded || rawDescription;
+    const description = cleanDescription(descriptionHTML);
+    const categoryText = Array.from(
+      item.querySelectorAll("category")
+    ).map(node => node.textContent.trim()).join(" ");
 
-    return {
+    const price = parsePrice(
+      title + " " + description + " " + categoryText
+    );
+
+    const image = getImage(item);
+    const pubDate = getText(item, "pubDate");
+
+    const id = link || (
+      title.toLowerCase().replace(/[^a-zа-я0-9]+/gi, "-") +
+      "-" + index
+    );
+
+    const project = {
       id,
       title,
       link,
-      description: description.replace(/<[^>]*>/g, " ").trim(),
-      categories,
+      description,
+      category: detectCategory(title, description, categoryText),
+      categoryText,
       price,
       image,
-      date,
-      type: classifyProject(title, description, categories)
+      pubDate
     };
-  }).filter(project => project.title);
+
+    project.score = calculateScore(project);
+    return project;
+  });
 }
 
 async function loadFeed() {
-  const button = document.getElementById("searchButton");
-  const feedType = document.getElementById("feedSelect").value;
-  const url = FEEDS[feedType];
+  const button = document.getElementById("loadButton");
+  const feedName = document.getElementById("feedSelect").value;
 
   button.disabled = true;
-  button.textContent = "Загружаю...";
-  setStatus("Подключаюсь к публичной RSS-ленте itch.io...");
+  setStatus("Загружаю RSS-файл...");
 
   try {
-    const response = await fetch(url, {
-      method:"GET",
-      cache:"no-store"
+    const response = await fetch(FEEDS[feedName] + "?t=" + Date.now(), {
+      cache: "no-store"
     });
 
     if (!response.ok) {
-      throw new Error("Сервер itch.io ответил: " + response.status);
+      throw new Error("Не удалось загрузить RSS. HTTP " + response.status);
     }
 
     const xmlText = await response.text();
     projects = parseRSS(xmlText);
-
-    if (!projects.length) {
-      throw new Error("В RSS-ленте не найдено записей.");
-    }
-
-    document.getElementById("feedInfo").textContent =
-      "Источник: " + url + " · Обновлено: " +
-      new Date().toLocaleString("ru-RU");
 
     renderProjects();
     updateStats();
 
     setStatus(
       "Успешно загружено проектов: " + projects.length +
-      ". Это реальные записи RSS, но не подтверждённые сделки.",
-      "ok"
+      ". Это реальные записи RSS, но не подтверждённые сделки."
     );
   } catch (error) {
     console.error(error);
-    projects = [];
-    renderProjects();
-
     setStatus(
-      "Не удалось загрузить RSS напрямую. Возможно, itch.io или браузер блокирует запрос CORS. " +
-      "Открой ленту в Safari: " + url +
-      ". Для стабильного подключения понадобится небольшой сервер-посредник.",
-      "error"
+      "Ошибка загрузки RSS: " + error.message +
+      ". Проверь, что файлы data/new.xml и data/sales.xml существуют."
     );
-
-    document.getElementById("feedInfo").textContent =
-      "Не удалось получить данные из RSS.";
   } finally {
     button.disabled = false;
-    button.textContent = "Найти проекты";
-    updateStats();
   }
 }
 
+/* ---------------- СПИСОК ПРОЕКТОВ ---------------- */
+
 function renderProjects() {
-  const container = document.getElementById("deals");
-  const query = document.getElementById("searchInput").value.toLowerCase().trim();
-  const category = document.getElementById("categoryFilter").value;
+  const list = document.getElementById("projectList");
+  const query = document.getElementById("searchInput").value
+    .trim()
+    .toLowerCase();
+
+  const category = document.getElementById("categorySelect").value;
 
   const filtered = projects.filter(project => {
-    const matchesName = project.title.toLowerCase().includes(query);
-    const matchesCategory = category === "all" || project.type === category;
-    return matchesName && matchesCategory;
+    const matchesQuery =
+      project.title.toLowerCase().includes(query) ||
+      project.description.toLowerCase().includes(query);
+
+    const matchesCategory =
+      category === "all" || project.category === category;
+
+    return matchesQuery && matchesCategory;
   });
 
   if (!filtered.length) {
-    container.innerHTML =
-      '<div class="empty">Подходящих проектов нет. Измени фильтр или загрузи RSS.</div>';
+    list.innerHTML = '<div class="empty">Подходящих проектов не найдено.</div>';
     return;
   }
 
-  container.innerHTML = filtered.map(project => {
-    const description = project.description.slice(0, 220);
-    const imageHTML = project.image
-      ? `<img src="${safeText(project.image)}" alt="" loading="lazy"
-          style="width:100%;max-height:150px;object-fit:cover;border-radius:10px;margin-bottom:12px"
-          onerror="this.style.display='none'">`
-      : "";
+  list.innerHTML = filtered.map(project => {
+    const description = project.description
+      ? escapeHTML(project.description.slice(0, 170)) +
+        (project.description.length > 170 ? "…" : "")
+      : "Описание отсутствует в RSS.";
 
-    const linkHTML = project.link
-      ? `<a href="${safeText(project.link)}" target="_blank" rel="noopener noreferrer">Открыть проект на itch.io ↗</a>`
-      : '<span class="notice">Ссылка не указана в RSS</span>';
+    const image = project.image
+      ? `<img src="${escapeHTML(project.image)}" alt="" loading="lazy">`
+      : `<div class="project img-placeholder"></div>`;
+
+    const link = project.link
+      ? `<a href="${escapeHTML(project.link)}" target="_blank" rel="noopener noreferrer">Открыть на itch.io</a>`
+      : "Ссылка отсутствует";
 
     return `
-      <article class="deal">
-        ${imageHTML}
-        <span class="tag">${safeText(categoryName(project.type))}</span>
-        <span class="tag">RSS itch.io</span>
-        <h3>${safeText(project.title)}</h3>
-        <div class="price">${safeText(project.price)}</div>
-        <p>${safeText(description || "Описание отсутствует.")}</p>
-        <p class="notice">Категории: ${safeText(project.categories || "не указаны")}</p>
-        ${linkHTML}
-        <button class="analyze" onclick="analyzeProject('${encodeURIComponent(project.id)}')">
-          Анализировать кандидата
-        </button>
+      <article class="project">
+        ${image}
+        <div>
+          <h3>${escapeHTML(project.title)}</h3>
+          <div class="tags">
+            <span class="tag">${escapeHTML(categoryName(project.category))}</span>
+            <span class="tag">${escapeHTML(project.price.display)}</span>
+            <span class="tag">${project.score}/100 данных</span>
+          </div>
+          <p>${description}</p>
+          <div class="muted">${link}</div>
+          <div class="project-actions">
+            <button class="small" data-analyze="${escapeHTML(project.id)}">
+              Подробный анализ
+            </button>
+          </div>
+        </div>
       </article>
     `;
   }).join("");
 }
 
-function analyzeProject(encodedId) {
-  const id = decodeURIComponent(encodedId);
-  const project = projects.find(item => item.id === id);
-  if (!project) return;
+/* ---------------- ПОДРОБНЫЙ ОТЧЁТ ---------------- */
 
-  if (state.checked.includes(id)) {
-    setStatus("Этот проект уже есть в истории анализа. Повторно он не учитывается.");
-    return;
+function showReport(project) {
+  currentProject = project;
+
+  if (!state.analyzed.includes(project.id)) {
+    state.analyzed.push(project.id);
+    state.analyzed = state.analyzed.slice(-500);
   }
 
-  state.checked.push(id);
-  state.history.unshift({
-    title:project.title,
-    price:project.price,
-    date:new Date().toLocaleString("ru-RU"),
-    result:"Кандидат найден. Перепродажа и прибыль не подтверждены."
-  });
+  const oldIndex = state.history.findIndex(item => item.id === project.id);
 
-  state.history = state.history.slice(0,100);
+  const historyEntry = {
+    id: project.id,
+    title: project.title,
+    score: project.score,
+    date: new Date().toLocaleString("ru-RU")
+  };
+
+  if (oldIndex >= 0) {
+    state.history[oldIndex] = historyEntry;
+  } else {
+    state.history.unshift(historyEntry);
+  }
+
+  state.history = state.history.slice(0, 100);
   saveState();
+  renderHistory();
+  updateStats();
 
-  setStatus(
-    "Анализ завершён: «" + project.title +
-    "». Для подтверждения сделки нужны разрешённая перепродажа, реальная цена продажи и расчёт расходов.",
-    "ok"
+  const report = document.getElementById("reportContent");
+
+  const scoreText =
+    project.score >= 75 ? "Хорошая полнота информации" :
+    project.score >= 45 ? "Средняя полнота информации" :
+    "Недостаточно информации";
+
+  const priceNote = project.price.known
+    ? "Цена найдена в тексте RSS. Требуется ручная проверка."
+    : "Цена не определена. Нужна ручная проверка страницы.";
+
+  const safeLink = safeURL(project.link);
+
+  report.innerHTML = `
+    <h3>${escapeHTML(project.title)}</h3>
+    <div class="tags">
+      <span class="tag">${escapeHTML(categoryName(project.category))}</span>
+      <span class="tag">${escapeHTML(project.price.display)}</span>
+    </div>
+
+    <div class="score-wrap">
+      <div class="muted">Оценка полноты данных</div>
+      <div class="score-number">${project.score}/100</div>
+      <strong>${scoreText}</strong>
+      <div class="progress"><div style="width:${project.score}%"></div></div>
+    </div>
+
+    <div class="report-grid">
+      <div class="info-card">
+        <small>Категория</small>
+        <strong>${escapeHTML(categoryName(project.category))}</strong>
+      </div>
+      <div class="info-card">
+        <small>Цена из RSS</small>
+        <strong>${escapeHTML(project.price.display)}</strong>
+      </div>
+      <div class="info-card">
+        <small>Описание</small>
+        <strong>${project.description ? "Есть" : "Нет"}</strong>
+      </div>
+      <div class="info-card">
+        <small>Изображение</small>
+        <strong>${project.image ? "Есть" : "Нет"}</strong>
+      </div>
+    </div>
+
+    <div class="result-box">
+      <strong>Описание проекта</strong><br>
+      ${escapeHTML(project.description || "В RSS описание отсутствует.")}
+    </div>
+
+    <div class="result-box">
+      <strong>Проверка данных</strong><br>
+      ${escapeHTML(priceNote)}<br>
+      ${project.link ? "Ссылка на страницу проекта присутствует." : "Ссылка на проект отсутствует."}
+      <br><br>
+      <strong>Право перепродажи:</strong> не проверено.<br>
+      <strong>Рынок перепродажи:</strong> не подключён.<br>
+      <strong>Подтверждённая прибыль:</strong> неизвестна.
+    </div>
+
+    ${safeLink ? `
+      <p><a href="${escapeHTML(safeLink)}" target="_blank" rel="noopener noreferrer">
+        Открыть страницу проекта
+      </a></p>
+    ` : ""}
+
+    <hr>
+    <h3>Калькулятор потенциальной прибыли</h3>
+    <p class="muted">
+      Введи цены самостоятельно. Это математическая оценка по твоим данным,
+      а не подтверждение реальной сделки.
+    </p>
+
+    <label>Цена покупки</label>
+    <input id="buyPrice" type="number" min="0" step="0.01"
+      placeholder="Например, 200"
+      value="${project.price.known ? project.price.amount : ""}">
+
+    <label>Цена возможной продажи</label>
+    <input id="sellPrice" type="number" min="0" step="0.01"
+      placeholder="Например, 400">
+
+    <label>Комиссии площадок</label>
+    <input id="fees" type="number" min="0" step="0.01" value="0">
+
+    <label>Другие расходы</label>
+    <input id="otherCosts" type="number" min="0" step="0.01" value="0">
+
+    <label>Валюта всех введённых цен</label>
+    <select id="currency">
+      <option value="RUB">Рубли (₽)</option>
+      <option value="USD">Доллары ($)</option>
+      <option value="EUR">Евро (€)</option>
+      <option value="GBP">Фунты (£)</option>
+    </select>
+
+    <label>Разрешение лицензии на перепродажу</label>
+    <select id="license">
+      <option value="unknown">Не проверено</option>
+      <option value="yes">Я проверил: перепродажа разрешена</option>
+      <option value="no">Перепродажа запрещена</option>
+    </select>
+
+    <button class="full" id="calculateButton">Рассчитать прибыль</button>
+    <div class="result-box" id="profitResult">
+      Заполни цены и нажми «Рассчитать прибыль».
+    </div>
+  `;
+
+  document.getElementById("modalBg").classList.add("open");
+
+  document.getElementById("calculateButton").addEventListener(
+    "click",
+    calculateProfit
   );
 }
 
-function renderHistory() {
-  const container = document.getElementById("history");
+/* ---------------- КАЛЬКУЛЯТОР ---------------- */
 
-  if (!state.history.length) {
-    container.innerHTML = '<div class="notice">История пока пустая.</div>';
+function calculateProfit() {
+  const buy = Number(document.getElementById("buyPrice").value);
+  const sell = Number(document.getElementById("sellPrice").value);
+  const fees = Number(document.getElementById("fees").value);
+  const other = Number(document.getElementById("otherCosts").value);
+  const currency = document.getElementById("currency").value;
+  const license = document.getElementById("license").value;
+
+  const result = document.getElementById("profitResult");
+
+  const values = [buy, sell, fees, other];
+
+  if (values.some(value => !Number.isFinite(value) || value < 0)) {
+    result.innerHTML = '<span class="bad">Проверь введённые числа. Значения не могут быть отрицательными.</span>';
     return;
   }
 
-  container.innerHTML = state.history.map(item => `
+  if (!document.getElementById("buyPrice").value ||
+      !document.getElementById("sellPrice").value) {
+    result.innerHTML = '<span class="bad">Укажи цену покупки и цену продажи.</span>';
+    return;
+  }
+
+  const profit = sell - buy - fees - other;
+  const symbols = {
+    RUB:"₽",
+    USD:"$",
+    EUR:"€",
+    GBP:"£"
+  };
+
+  let html = `
+    Покупка: <strong>${buy.toFixed(2)} ${symbols[currency]}</strong><br>
+    Продажа: <strong>${sell.toFixed(2)} ${symbols[currency]}</strong><br>
+    Комиссии: ${fees.toFixed(2)} ${symbols[currency]}<br>
+    Другие расходы: ${other.toFixed(2)} ${symbols[currency]}<br>
+    <hr>
+    Чистый результат: <strong>${profit.toFixed(2)} ${symbols[currency]}</strong><br>
+  `;
+
+  if (profit < 0) {
+    html += '<span class="bad">По введённым данным получается убыток. Такая сделка не подходит.</span>';
+  } else if (profit === 0) {
+    html += '<span class="bad">Прибыль равна нулю.</span>';
+  } else {
+    html += '<span class="good">По введённым данным есть положительная разница.</span>';
+  }
+
+  if (license === "no") {
+    html += '<hr><span class="bad">Перепродажа запрещена лицензией. Не используй этот проект для перепродажи.</span>';
+  } else if (license === "unknown") {
+    html += '<hr><span class="bad">Лицензия не проверена. Нельзя считать это разрешённой перепродажей.</span>';
+  } else {
+    html += '<hr>Разрешение указано вручную и не подтверждено площадкой.';
+  }
+
+  if (currency === "RUB") {
+    if (profit >= MIN_PROFIT_RUB && license === "yes") {
+      html += `
+        <hr><strong class="good">
+        Математический порог ${MIN_PROFIT_RUB} ₽ достигнут.
+        </strong><br>
+        Но это всё ещё не подтверждённая сделка: цены и лицензию нужно проверить отдельно.
+      `;
+    } else if (profit < MIN_PROFIT_RUB) {
+      html += `<hr>Минимальный целевой результат проекта — ${MIN_PROFIT_RUB} ₽.`;
+    }
+  } else {
+    html += `
+      <hr>Порог в рублях не проверяется: конвертация валют не подключена.
+    `;
+  }
+
+  html += `
+    <hr><span class="muted">
+    Расчёт основан только на введённых значениях. Сервис не проверяет наличие покупателя,
+    актуальность цены или возможность передачи лицензии.
+    </span>
+  `;
+
+  result.innerHTML = html;
+}
+
+/* ---------------- ИСТОРИЯ ---------------- */
+
+function renderHistory() {
+  const element = document.getElementById("historyList");
+
+  if (!state.history.length) {
+    element.textContent = "Пока анализов нет.";
+    return;
+  }
+
+  element.innerHTML = state.history.map(item => `
     <div class="history-item">
-      <strong>${safeText(item.title)}</strong><br>
-      Цена из RSS: ${safeText(item.price)}<br>
-      <span class="notice">${safeText(item.date)}</span><br>
-      <span class="notice">${safeText(item.result)}</span>
+      <strong>${escapeHTML(item.title || "Проект")}</strong><br>
+      Оценка данных: ${Number(item.score) || 0}/100<br>
+      <span class="muted">${escapeHTML(item.date || "")}</span>
     </div>
   `).join("");
 }
 
-function clearHistory() {
-  if (!confirm("Очистить историю анализа?")) return;
-  state.history = [];
-  state.checked = [];
-  saveState();
-  setStatus("История очищена.");
-}
+/* ---------------- СОБЫТИЯ ---------------- */
 
-document.getElementById("searchInput").addEventListener("input", renderProjects);
-document.getElementById("categoryFilter").addEventListener("change", renderProjects);
+document.getElementById("loadButton").addEventListener("click", loadFeed);
 
+document.getElementById("searchInput").addEventListener(
+  "input",
+  renderProjects
+);
+
+document.getElementById("categorySelect").addEventListener(
+  "change",
+  renderProjects
+);
+
+document.getElementById("feedSelect").addEventListener(
+  "change",
+  loadFeed
+);
+
+document.getElementById("projectList").addEventListener(
+  "click",
+  function(event) {
+    const button = event.target.closest("[data-analyze]");
+    if (!button) return;
+
+    const project = projects.find(
+      item => item.id === button.dataset.analyze
+    );
+
+    if (project) showReport(project);
+  }
+);
+
+document.getElementById("closeModal").addEventListener(
+  "click",
+  function() {
+    document.getElementById("modalBg").classList.remove("open");
+  }
+);
+
+document.getElementById("modalBg").addEventListener(
+  "click",
+  function(event) {
+    if (event.target.id === "modalBg") {
+      event.currentTarget.classList.remove("open");
+    }
+  }
+);
+
+document.getElementById("clearHistoryButton").addEventListener(
+  "click",
+  function() {
+    if (!confirm("Очистить историю анализов?")) return;
+
+    state.history = [];
+    state.analyzed = [];
+    saveState();
+    renderHistory();
+    updateStats();
+  }
+);
+
+/* ---------------- ЗАПУСК ---------------- */
+
+renderHistory();
 updateStats();
+loadFeed();
+
 </script>
 </body>
 </html>
