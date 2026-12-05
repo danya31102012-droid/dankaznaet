@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b16">
+<title>Dankaznaet AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#070b16;color:#eef4ff;font-family:Arial,sans-serif}
+header{padding:22px 18px;background:#0b1222;border-bottom:1px solid #18345b}
+.logo{font-size:25px;font-weight:900;color:#42a5ff}
+.logo span{color:white}
+header p{color:#8298b8;font-size:12px}
+main{max-width:950px;margin:auto;padding:20px}
+.hero{padding:25px 20px;border:1px solid #1456a0;border-radius:18px;background:linear-gradient(130deg,#102b53,#10172b)}
+.hero h1{font-size:29px;margin:0 0 10px}
+.blue{color:#42a5ff}
+.muted{color:#91a5c3;font-size:14px;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}
+.card{background:#101a2d;border:1px solid #1c3455;border-radius:14px;padding:17px}
+.card small{color:#91a5c3}
+.number{font-size:25px;font-weight:bold;margin-top:9px}
+h2{font-size:20px;margin-top:28px}
+input{width:100%;padding:15px;background:#101a2d;color:white;border:1px solid #31527c;border-radius:10px;font-size:15px}
+button{background:#1677ef;color:white;border:0;padding:13px 17px;border-radius:10px;font-weight:bold;cursor:pointer}
+.search{display:flex;gap:9px;margin-top:12px}
+.search button{white-space:nowrap}
+.deal{margin-top:12px;padding:17px;background:#101a2d;border:1px solid #1d385d;border-radius:13px}
+.deal h3{margin:0 0 12px}
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.price{background:#0b1425;padding:12px;border-radius:9px}
+.price small{color:#8da4c4}
+.profit{color:#40dba0;font-weight:bold;font-size:19px;margin-top:12px}
+.tag{color:#55c9ff;font-size:12px}
+footer{padding:25px;color:#7489a7;text-align:center;font-size:12px}
+.notice{background:#111d31;padding:12px;border-radius:10px;color:#9eb3d1;font-size:12px;line-height:1.5;margin-top:18px}
+@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">DANKA<span>ZNAET</span></div>
+ <p>AI DEAL HUNTER · УМНЫЙ ПОИСК СДЕЛОК</p>
+</header>
+<main>
+ <section class="hero">
+  <div class="tag">ARTIFICIAL INTELLIGENCE</div>
+  <h1>Находи выгодные <span class="blue">сделки</span></h1>
+  <p class="muted">Искусственный интеллект анализирует цены и помогает находить товары с потенциальной разницей в стоимости.</p>
+ </section>
+
+ <div class="stats">
+  <div class="card"><small>Баланс коинов</small><div class="number blue">100 000</div></div>
+  <div class="card"><small>Найдено сделок</small><div class="number">3</div></div>
+  <div class="card"><small>Режим</small><div class="number" style="font-size:19px">AI Hunter</div></div>
+  <div class="card"><small>Стоимость пакета</small><div class="number">500 ₽</div></div>
+ </div>
+
+ <h2>Поиск товаров</h2>
+ <input id="query" placeholder="Например: наушники, книги, телефоны">
+ <div class="search">
+  <button onclick="searchDeals()">Искать</button>
+  <button onclick="resetDeals()" style="background:#263a58">Сбросить</button>
+ </div>
+ <p class="muted" id="status">Демонстрационные предложения. Реальный поиск пока не подключён.</p>
+
+ <h2>Примеры найденных сделок</h2>
+ <div id="deals">
+  <div class="deal" data-name="наушники">
+   <h3>Беспроводные наушники</h3>
+   <div class="prices">
+    <div class="price"><small>Цена покупки</small><div class="number">1 200 ₽</div></div>
+    <div class="price"><small>Цена продажи</small><div class="number">2 000 ₽</div></div>
+   </div>
+   <div class="profit">+800 ₽</div>
+   <p class="muted">До расходов и комиссий · Пример</p>
+  </div>
+  <div class="deal" data-name="книга">
+   <h3>Популярная книга</h3>
+   <div class="prices">
+    <div class="price"><small>Цена покупки</small><div class="number">200 ₽</div></div>
+    <div class="price"><small>Цена продажи</small><div class="number">400 ₽</div></div>
+   </div>
+   <div class="profit">+200 ₽</div>
+   <p class="muted">До расходов и комиссий · Пример</p>
+  </div>
+  <div class="deal" data-name="телефон">
+   <h3>Аксессуар для телефона</h3>
+   <div class="prices">
+    <div class="price"><small>Цена покупки</small><div class="number">350 ₽</div></div>
+    <div class="price"><small>Цена продажи</small><div class="number">650 ₽</div></div>
+   </div>
+   <div class="profit">+300 ₽</div>
+   <p class="muted">До расходов и комиссий · Пример</p>
+  </div>
+ </div>
+
+ <h2>Экономика проекта</h2>
+ <div class="card">
+  <p>100 000 коинов = 500 ₽ (планируемая цена)</p>
+  <p>Комиссия вывода в будущей версии = 10%</p>
+  <p class="muted">Сейчас коины демонстрационные. Покупка, вывод и реальные выплаты не работают.</p>
+ </div>
+
+ <div class="notice">
+  Важно: все сделки на этой странице вымышлены и служат для демонстрации интерфейса. Реальные цены, наличие товаров, спрос и прибыль необходимо проверять отдельно.
+ </div>
+</main>
+<footer>© 2026 Dankaznaet AI · Demo version 1.0</footer>
+
+<script>
+function searchDeals(){
+ const q=document.getElementById('query').value.toLowerCase().trim();
+ const cards=document.querySelectorAll('.deal');
+ let count=0;
+ cards.forEach(card=>{
+  const show=!q||card.dataset.name.includes(q)||card.innerText.toLowerCase().includes(q);
+  card.style.display=show?'block':'none';
+  if(show)count++;
+ });
+ document.getElementById('status').textContent=
+ count?'Найдено демонстрационных предложений: '+count:
+ 'В демонстрационном каталоге совпадений нет.';
+}
+function resetDeals(){
+ document.getElementById('query').value='';
+ searchDeals();
+}
+</script>
+</body>
+</html>
