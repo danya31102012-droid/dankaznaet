@@ -6,43 +6,173 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#070b16">
 <title>DankaZnaet AI</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#070b16;color:#eef4ff;font-family:Arial,sans-serif}
-header{padding:22px 18px;background:#0b1222;border-bottom:1px solid #18345b}
-.logo{font-size:25px;font-weight:900;color:#42a5ff}
+body{
+ margin:0;
+ background:#070b16;
+ color:#eef4ff;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px 18px;
+ background:#0b1222;
+ border-bottom:1px solid #18345b;
+}
+.logo{
+ font-size:25px;
+ font-weight:900;
+ color:#42a5ff;
+}
 .logo span{color:white}
-header p{color:#8298b8;font-size:12px}
-main{max-width:950px;margin:auto;padding:20px}
-.hero{padding:25px 20px;border:1px solid #1456a0;border-radius:18px;background:linear-gradient(130deg,#102b53,#10172b)}
-.hero h1{font-size:29px;margin:0 0 10px}
+header p{
+ color:#8298b8;
+ font-size:12px;
+}
+main{
+ max-width:950px;
+ margin:auto;
+ padding:20px;
+}
+.hero{
+ padding:25px 20px;
+ border:1px solid #1456a0;
+ border-radius:18px;
+ background:linear-gradient(130deg,#102b53,#10172b);
+}
+.hero h1{
+ font-size:29px;
+ margin:0 0 10px;
+}
 .blue{color:#42a5ff}
-.muted{color:#91a5c3;font-size:14px;line-height:1.5}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}
-.card{background:#101a2d;border:1px solid #1c3455;border-radius:14px;padding:17px}
+.muted{
+ color:#91a5c3;
+ font-size:14px;
+ line-height:1.5;
+}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+ margin:18px 0;
+}
+.card{
+ background:#101a2d;
+ border:1px solid #1c3455;
+ border-radius:14px;
+ padding:17px;
+}
 .card small{color:#91a5c3}
-.number{font-size:25px;font-weight:bold;margin-top:9px}
-h2{font-size:20px;margin-top:28px}
-input,select{width:100%;padding:14px;background:#101a2d;color:white;border:1px solid #31527c;border-radius:10px;font-size:15px}
-button{background:#1677ef;color:white;border:0;padding:13px 17px;border-radius:10px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.5}
-.search{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
+.number{
+ font-size:25px;
+ font-weight:bold;
+ margin-top:9px;
+}
+h2{
+ font-size:20px;
+ margin-top:28px;
+}
+input,select{
+ width:100%;
+ padding:14px;
+ background:#101a2d;
+ color:white;
+ border:1px solid #31527c;
+ border-radius:10px;
+ font-size:15px;
+ margin-top:10px;
+}
+button{
+ background:#1677ef;
+ color:white;
+ border:0;
+ padding:13px 17px;
+ border-radius:10px;
+ font-weight:bold;
+ cursor:pointer;
+ transition:background .2s,transform .2s;
+}
+button:hover{background:#3188ed}
+button:active{transform:scale(.97)}
+button:disabled{
+ opacity:.5;
+ cursor:not-allowed;
+}
+.search{
+ display:flex;
+ gap:9px;
+ margin-top:12px;
+ flex-wrap:wrap;
+}
 .search button{flex:1}
-.deal{margin-top:12px;padding:17px;background:#101a2d;border:1px solid #1d385d;border-radius:13px}
+.deal{
+ margin-top:12px;
+ padding:17px;
+ background:#101a2d;
+ border:1px solid #1d385d;
+ border-radius:13px;
+ animation:appear .35s ease both;
+ transition:transform .2s,border-color .2s;
+}
+.deal:hover{
+ transform:translateY(-3px);
+ border-color:#3188e8;
+}
 .deal h3{margin:0 0 12px}
-.prices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.price{background:#0b1425;padding:12px;border-radius:9px}
+.prices{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+.price{
+ background:#0b1425;
+ padding:12px;
+ border-radius:9px;
+}
 .price small{color:#8da4c4}
-.profit{font-weight:bold;font-size:19px;margin-top:12px}
+.profit{
+ font-weight:bold;
+ font-size:19px;
+ margin-top:12px;
+}
 .good{color:#40dba0}
 .bad{color:#ff7373}
-.tag{color:#55c9ff;font-size:12px}
-.notice{background:#111d31;padding:12px;border-radius:10px;color:#9eb3d1;font-size:12px;line-height:1.5;margin-top:18px}
-.history-item{padding:12px 0;border-bottom:1px solid #203653;font-size:13px;line-height:1.5}
-footer{padding:25px;color:#7489a7;text-align:center;font-size:12px}
-@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}}
+.tag{
+ color:#55c9ff;
+ font-size:12px;
+}
+.notice{
+ background:#111d31;
+ padding:12px;
+ border-radius:10px;
+ color:#9eb3d1;
+ font-size:12px;
+ line-height:1.5;
+ margin-top:18px;
+}
+.history-item{
+ padding:12px 0;
+ border-bottom:1px solid #203653;
+ font-size:13px;
+ line-height:1.5;
+}
+footer{
+ padding:25px;
+ color:#7489a7;
+ text-align:center;
+ font-size:12px;
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(10px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@media(min-width:650px){
+ .stats{grid-template-columns:repeat(4,1fr)}
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -51,97 +181,97 @@ footer{padding:25px;color:#7489a7;text-align:center;font-size:12px}
 </header>
 
 <main>
- <section class="hero">
-  <div class="tag">ARTIFICIAL INTELLIGENCE</div>
-  <h1>Находи цифровые <span class="blue">сделки</span></h1>
-  <p class="muted">
-   DankaZnaet AI анализирует цифровые товары,
-   сравнивает цены и рассчитывает чистую прибыль.
-  </p>
- </section>
 
- <div class="stats">
-  <div class="card">
-   <small>Баланс коинов</small>
-   <div class="number blue" id="balance">100</div>
-  </div>
-  <div class="card">
-   <small>Найдено сделок</small>
-   <div class="number" id="found">0</div>
-  </div>
-  <div class="card">
-   <small>Режим</small>
-   <div class="number" style="font-size:19px">AI Hunter</div>
-  </div>
-  <div class="card">
-   <small>Минимальная прибыль</small>
-   <div class="number good">10 ₽</div>
-  </div>
- </div>
-
- <h2>Поиск цифровых товаров</h2>
-
- <select id="category">
-  <option value="all">Все категории</option>
-  <option value="games">Игры и дополнения</option>
-  <option value="software">Программы и лицензии</option>
-  <option value="books">Электронные книги</option>
-  <option value="design">Шаблоны и дизайн</option>
- </select>
-
- <input id="query" placeholder="Например: игра, программа, книга">
-
- <div class="search">
-  <button onclick="searchDeals()">Искать</button>
-  <button onclick="runHunter()">Запустить AI Hunter</button>
-  <button onclick="resetDeals()" style="background:#263a58">Сбросить</button>
- </div>
-
- <p class="muted" id="status">
-  Демонстрационный каталог. Реальный поиск пока не подключён.
+<section class="hero">
+ <div class="tag">ARTIFICIAL INTELLIGENCE</div>
+ <h1>Находи цифровые <span class="blue">сделки</span></h1>
+ <p class="muted">
+  DankaZnaet AI анализирует цифровые товары,
+  сравнивает цены и рассчитывает чистую прибыль.
  </p>
+</section>
 
- <h2>Цифровые предложения</h2>
- <div id="deals"></div>
-
- <h2>История AI Hunter</h2>
- <div class="card" id="history">
-  <p class="muted">Пока операций нет.</p>
- </div>
-
- <h2>Правила DankaZnaet AI</h2>
+<div class="stats">
  <div class="card">
-  <p>Минимальная чистая прибыль: <b>10 ₽</b></p>
-  <p>Стоимость найденной сделки: <b>50 коинов</b></p>
-  <p>Только цифровые товары.</p>
-  <p>Учитываются комиссии и дополнительные расходы.</p>
-  <p>Повторные сделки не тарифицируются повторно.</p>
-  <p class="muted">
-   Перепродажа допускается только при наличии
-   соответствующего права на передачу товара или лицензии.
-  </p>
+  <small>Баланс коинов</small>
+  <div class="number blue" id="balance">100</div>
  </div>
+ <div class="card">
+  <small>Найдено сделок</small>
+  <div class="number" id="found">0</div>
+ </div>
+ <div class="card">
+  <small>Режим</small>
+  <div class="number" style="font-size:19px">AI Hunter</div>
+ </div>
+ <div class="card">
+  <small>Минимальная прибыль</small>
+  <div class="number good">10 ₽</div>
+ </div>
+</div>
 
- <div class="notice">
-  Важно: это демонстрационная версия. Все предложения вымышлены.
-  Реальные цены и права на перепродажу не проверяются.
-  Баланс и история демонстрационные. Реальный поиск,
-  покупки, продажи и платежи пока не подключены.
- </div>
+<h2>Поиск цифровых товаров</h2>
+
+<select id="category">
+ <option value="all">Все категории</option>
+ <option value="games">Игры и дополнения</option>
+ <option value="software">Программы и лицензии</option>
+ <option value="books">Электронные книги</option>
+ <option value="design">Шаблоны и дизайн</option>
+</select>
+
+<input id="query" placeholder="Например: игра, программа, книга">
+
+<div class="search">
+ <button onclick="searchDeals()">Искать</button>
+ <button onclick="runHunter()" id="hunterButton">Запустить AI Hunter</button>
+ <button onclick="resetDeals()" style="background:#263a58">Сбросить</button>
+</div>
+
+<p class="muted" id="status">
+ Демонстрационный каталог. Реальный поиск пока не подключён.
+</p>
+
+<h2>Цифровые предложения</h2>
+<div id="deals"></div>
+
+<h2>История AI Hunter</h2>
+<div class="card" id="history">
+ <p class="muted">Пока операций нет.</p>
+</div>
+
+<h2>Правила DankaZnaet AI</h2>
+<div class="card">
+ <p>Минимальная чистая прибыль: <b>10 ₽</b></p>
+ <p>Стоимость найденной сделки: <b>50 коинов</b></p>
+ <p>Только цифровые товары.</p>
+ <p>Учитываются комиссии и дополнительные расходы.</p>
+ <p>Повторные сделки не тарифицируются повторно.</p>
+ <p class="muted">
+  Перепродажа допускается только при наличии
+  права на передачу товара или лицензии.
+ </p>
+</div>
+
+<div class="notice">
+ Важно: это демонстрационная версия. Все предложения вымышлены.
+ Реальные цены, наличие товаров и права на перепродажу
+ не проверяются. Баланс и история демонстрационные.
+ Реальный поиск, покупки, продажи и платежи пока не подключены.
+</div>
+
 </main>
 
-<footer>© 2026 DankaZnaet AI · Digital Demo 3.0</footer>
+<footer>
+ © 2026 DankaZnaet AI · Version 3.1
+</footer>
 
 <script>
-const MIN_PROFIT = 10;
-const DEAL_COST = 50;
+const MIN_PROFIT=10;
+const DEAL_COST=50;
+const STORAGE_KEY="dankaznaet_v31";
 
-let balance = 100;
-let foundCount = 0;
-const chargedDeals = new Set();
-const historyItems = [];
-
-const products = [
+const products=[
  {
   id:"game1",
   name:"Цифровая игра — пример",
@@ -189,6 +319,49 @@ const products = [
  }
 ];
 
+function loadData(){
+ try{
+  const raw=localStorage.getItem(STORAGE_KEY);
+  if(!raw)return null;
+
+  const data=JSON.parse(raw);
+
+  if(
+   typeof data.balance!=="number"||
+   !Number.isFinite(data.balance)||
+   data.balance<0||
+   !Array.isArray(data.chargedDeals)||
+   !Array.isArray(data.historyItems)
+  )return null;
+
+  return data;
+ }catch(error){
+  return null;
+ }
+}
+
+const saved=loadData();
+
+let balance=saved?saved.balance:100;
+let chargedDeals=new Set(
+ saved?saved.chargedDeals:[]
+);
+let historyItems=saved?saved.historyItems.slice(0,100):[];
+let isSearching=false;
+
+function saveData(){
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify({
+   balance:balance,
+   chargedDeals:[...chargedDeals],
+   historyItems:historyItems.slice(0,100)
+  }));
+ }catch(error){
+  document.getElementById("status").textContent=
+   "Не удалось сохранить данные браузера.";
+ }
+}
+
 function money(value){
  return value.toLocaleString("ru-RU")+" ₽";
 }
@@ -208,8 +381,10 @@ function categoryName(category){
 }
 
 function updateStats(){
- document.getElementById("balance").textContent=balance;
- document.getElementById("found").textContent=foundCount;
+ document.getElementById("balance").textContent=
+  balance.toLocaleString("ru-RU");
+ document.getElementById("found").textContent=
+  chargedDeals.size;
 }
 
 function renderDeals(list=products){
@@ -272,8 +447,8 @@ function renderDeals(list=products){
   const billing=document.createElement("p");
   billing.className="tag";
   billing.textContent=chargedDeals.has(product.id)
-   ?"Уже обработано"
-   :good?"Стоимость подтверждения: 50 коинов":"Списание: 0 коинов";
+   ?"Коины уже списаны"
+   :good?"Стоимость: 50 коинов":"Списание: 0 коинов";
   card.appendChild(billing);
 
   container.appendChild(card);
@@ -281,27 +456,34 @@ function renderDeals(list=products){
 }
 
 function getFiltered(){
- const q=document.getElementById("query").value.toLowerCase().trim();
+ const q=document.getElementById("query")
+  .value.toLowerCase().trim();
  const category=document.getElementById("category").value;
 
- return products.filter(product=>{
-  const matchesText=product.name.toLowerCase().includes(q);
-  const matchesCategory=category==="all"||product.category===category;
-  return matchesText&&matchesCategory;
- });
+ return products.filter(product=>
+  product.name.toLowerCase().includes(q)&&
+  (category==="all"||product.category===category)
+ );
 }
 
 function searchDeals(){
  const list=getFiltered();
  renderDeals(list);
  document.getElementById("status").textContent=
-  "Предложений в демонстрационном каталоге: "+list.length;
+  "Предложений в каталоге: "+list.length;
 }
 
-function addHistory(message){
- historyItems.unshift(message);
+function renderHistory(){
  const history=document.getElementById("history");
  history.innerHTML="";
+
+ if(!historyItems.length){
+  const empty=document.createElement("p");
+  empty.className="muted";
+  empty.textContent="Пока операций нет.";
+  history.appendChild(empty);
+  return;
+ }
 
  historyItems.forEach(item=>{
   const row=document.createElement("div");
@@ -311,62 +493,89 @@ function addHistory(message){
  });
 }
 
+function addHistory(message){
+ historyItems.unshift(
+  new Date().toLocaleString("ru-RU")+" — "+message
+ );
+ historyItems=historyItems.slice(0,100);
+ saveData();
+ renderHistory();
+}
+
+function setButtons(disabled){
+ document.querySelectorAll(".search button")
+  .forEach(button=>button.disabled=disabled);
+}
+
 function runHunter(){
- const candidates=getFiltered();
+ if(isSearching)return;
 
- if(!candidates.length){
-  document.getElementById("status").textContent=
-   "Совпадений в каталоге нет.";
-  return;
- }
-
- let accepted=0;
- let rejected=0;
- let repeated=0;
- let insufficient=0;
-
- candidates.forEach(product=>{
-  const net=profit(product);
-
-  if(net<MIN_PROFIT){
-   rejected++;
-   addHistory(
-    "Отклонено: "+product.name+
-    ". Чистая прибыль: "+money(net)+"."
-   );
-   return;
-  }
-
-  if(chargedDeals.has(product.id)){
-   repeated++;
-   return;
-  }
-
-  if(balance<DEAL_COST){
-   insufficient++;
-   return;
-  }
-
-  balance-=DEAL_COST;
-  chargedDeals.add(product.id);
-  foundCount++;
-  accepted++;
-
-  addHistory(
-   "Подходящая демонстрационная сделка: "+product.name+
-   ". Чистая прибыль: "+money(net)+
-   ". Списано 50 коинов."
-  );
- });
-
- updateStats();
- renderDeals(candidates);
+ isSearching=true;
+ setButtons(true);
 
  document.getElementById("status").textContent=
-  "Проверка завершена. Новых подходящих сделок: "+accepted+
-  ". Отклонено: "+rejected+
-  ". Уже обработано: "+repeated+
-  ". Недостаточно коинов: "+insufficient+".";
+  "AI Hunter проверяет предложения...";
+
+ setTimeout(()=>{
+  try{
+   const candidates=getFiltered();
+
+   let accepted=0;
+   let rejected=0;
+   let repeated=0;
+   let insufficient=0;
+
+   candidates.forEach(product=>{
+    const net=profit(product);
+
+    if(net<MIN_PROFIT){
+     rejected++;
+     addHistory(
+      "Отклонено: "+product.name+
+      ". Чистая прибыль: "+money(net)
+     );
+     return;
+    }
+
+    if(chargedDeals.has(product.id)){
+     repeated++;
+     return;
+    }
+
+    if(balance<DEAL_COST){
+     insufficient++;
+     return;
+    }
+
+    balance-=DEAL_COST;
+    chargedDeals.add(product.id);
+    accepted++;
+
+    addHistory(
+     "Найдена демонстрационная сделка: "+
+     product.name+
+     ". Прибыль: "+money(net)+
+     ". Списано 50 коинов."
+    );
+   });
+
+   saveData();
+   updateStats();
+   renderDeals(candidates);
+
+   document.getElementById("status").textContent=
+    "Проверка завершена. Новых сделок: "+accepted+
+    ". Отклонено: "+rejected+
+    ". Уже обработано: "+repeated+
+    ". Недостаточно коинов: "+insufficient+".";
+  }catch(error){
+   document.getElementById("status").textContent=
+    "Ошибка при проверке предложений.";
+  }finally{
+   isSearching=false;
+   setButtons(false);
+  }
+ },350);
 }
 
 function resetDeals(){
@@ -379,6 +588,8 @@ function resetDeals(){
 
 updateStats();
 renderDeals();
+renderHistory();
 </script>
+
 </body>
 </html>
