@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -257,13 +256,12 @@ footer{text-align:center;color:#69758c;font-size:11px;padding:25px}
  </section>
 
  <!-- ТЕРМИНАЛ -->
- <section class="page" id="page-terminal">
-  <div class="card" style="background:linear-gradient(120deg,#1b2b4d,#121725)">
+ <section class="page" id="page-terminal">  <div class="card" style="background:linear-gradient(120deg,#1b2b4d,#121725)">
    <div class="chart-head">
     <div>
      <div class="smallcap">ИИ-ТЕРМИНАЛ</div>
      <b>Модуль анализа DankaZnaet AI</b>
-     <div class="muted">RSS itch.io · Предварительные данные Steam</div>
+     <div class="muted">RSS itch.io · Steam · CheapShark</div>
     </div>
     <button class="btn primary" id="terminalStart">▷ Запустить ИИ</button>
    </div>
@@ -271,7 +269,7 @@ footer{text-align:center;color:#69758c;font-size:11px;padding:25px}
    <div class="progress"><div id="terminalProgress" style="width:0%"></div></div>
    <div class="muted" id="terminalStatus">Ожидание запуска</div>
   </div>
-  <div class="terminal" id="terminalLog">[СИСТЕМА] DankaZnaet AI 7.1 готов.
+  <div class="terminal" id="terminalLog">[СИСТЕМА] DankaZnaet AI 7.2 готов.
 [ИНФО] Ожидание команды пользователя.
 [ИНФО] Автоматические покупки и продажи отключены.
 </div>
@@ -311,6 +309,22 @@ footer{text-align:center;color:#69758c;font-size:11px;padding:25px}
     <option value="asset">Графика и ассеты</option>
     <option value="software">Программы и инструменты</option>
    </select>
+   <div class="card" style="margin-top:12px;border-color:#345d9b">
+    <div class="smallcap">ВНЕШНИЙ ИСТОЧНИК ЦЕН</div>
+    <h3 class="heading">Поиск игр в CheapShark</h3>
+    <p class="muted">Введи название компьютерной игры. Сервис покажет найденные игры, затем можно открыть цены магазинов. Цены указаны в USD.</p>
+    <input id="marketSearch" placeholder="Например: Terraria, Portal 2, Stardew Valley" autocomplete="off">
+    <button class="btn primary" id="marketSearchBtn" type="button">Найти цены</button>
+    <div class="muted" id="marketStatus" style="margin:10px 0">Поиск запускается только по твоему запросу.</div>
+    <div class="table-wrap">
+     <table style="min-width:520px">
+      <thead><tr><th>ИГРА</th><th>МИНИМАЛЬНАЯ ЦЕНА</th><th>ДЕЙСТВИЕ</th></tr></thead>
+      <tbody id="marketRows"><tr><td colspan="3">Пока нет результатов поиска.</td></tr></tbody>
+     </table>
+    </div>
+    <div id="marketDetails" class="table-wrap" style="margin-top:12px"></div>
+    <p class="muted" style="margin-top:12px">Данные: CheapShark API. Переходы к предложениям выполняются через CheapShark. Цены ориентировочные, в долларах США; это не подтверждение возможности перепродажи.</p>
+   </div>
    <div class="muted" id="dealInfo">Загрузка данных...</div>
    <div class="table-wrap">
     <table>
@@ -406,7 +420,7 @@ footer{text-align:center;color:#69758c;font-size:11px;padding:25px}
  </section>
 </div>
 
-<footer>DankaZnaet AI 7.1 · Демонстрационный кабинет</footer>
+<footer>DankaZnaet AI 7.2 · Демонстрационный кабинет</footer>
 
 <script>
 "use strict";
@@ -415,7 +429,10 @@ const STORAGE_KEY="dankaznaet_v6";
 const OLD_KEYS=["dankaznaet_v5","dankaznaet_v4","dankaznaet_v31"];
 const FEEDS={new:"./data/new.xml",sales:"./data/sales.xml"};
 const STEAM_FILE="./data/steam.json";
+const CHEAPSHARK_API="https://www.cheapshark.com/api/1.0";
 
+let cheapSharkStores=null;
+let cheapSharkBusy=false;
 let state=readState();
 let projects=[];
 let steamData=[];
@@ -476,8 +493,7 @@ function categoryOf(s){
  if(/asset|sprite|texture|model|sound effect|music pack|font|иконк|текстур|спрайт|ассет|шрифт/.test(s))return"asset";
  if(/software|tool|plugin|utility|program|editor|программ|утилит|плагин/.test(s))return"software";
  return"game";
-}
-function parseFeed(xml,source){
+}function parseFeed(xml,source){
  const doc=new DOMParser().parseFromString(xml,"text/xml");
  if(doc.querySelector("parsererror"))throw new Error("Ошибка XML");
  return Array.from(doc.getElementsByTagName("item")).map((item,i)=>{
@@ -490,13 +506,22 @@ function parseFeed(xml,source){
   let image="";
   for(const name of ["thumbnail","content","enclosure"]){
    const el=item.getElementsByTagNameNS("*",name)[0];
-   if(el){image=safeURL(el.getAttribute("url")||el.getAttribute("href")||"");if(image)break;}
+   if(el){
+    image=safeURL(el.getAttribute("url")||el.getAttribute("href")||"");
+    if(image)break;
+   }
   }
-  return{id,title,description,link,date,cats,source,image,
-   price:getPrice(title+" "+description),category:categoryOf(title+" "+description+" "+cats.join(" "))};
+  return{
+   id,title,description,link,date,image,
+   price:getPrice(title+" "+description),
+   category:categoryOf(title+" "+description+" "+cats.join(" ")),
+   source
+  };
  });
 }
-function norm(s){return String(s||"").toLowerCase().replace(/[^a-zа-яё0-9]/gi,"");}
+function norm(s){
+ return String(s||"").toLowerCase().replace(/[^a-zа-яё0-9]/gi,"");
+}
 async function loadSteam(){
  try{
   const r=await fetch(STEAM_FILE+"?t="+Date.now(),{cache:"no-store"});
@@ -504,7 +529,10 @@ async function loadSteam(){
   const data=await r.json();
   if(!Array.isArray(data))throw Error("Некорректный JSON");
   steamData=data;
- }catch(e){steamData=[];log("Steam JSON пока недоступен.","orange");}
+ }catch(e){
+  steamData=[];
+  log("Steam JSON пока недоступен.","orange");
+ }
 }
 function attachSteam(){
  for(const p of projects){
@@ -538,7 +566,10 @@ function updateStats(){
 }
 function renderHistory(){
  const box=document.getElementById("latestHistory");
- if(!state.history.length){box.textContent="Пока нет сохранённых анализов.";return;}
+ if(!state.history.length){
+  box.textContent="Пока нет сохранённых анализов.";
+  return;
+ }
  box.innerHTML=state.history.slice(0,6).map(x=>`
   <div class="history-item">
    <div><b>${escapeHTML(x.title)}</b><div class="muted">${escapeHTML(x.date||"")}</div></div>
@@ -546,9 +577,9 @@ function renderHistory(){
   </div>`).join("");
 }
 function renderChart(){
- const count=state.history.length;
  const vals=Array.from({length:7},(_,i)=>{
-  const d=new Date();d.setDate(d.getDate()-(6-i));
+  const d=new Date();
+  d.setDate(d.getDate()-(6-i));
   const key=d.toLocaleDateString("ru-RU");
   return state.history.filter(h=>String(h.date||"").startsWith(key)).length;
  });
@@ -565,10 +596,16 @@ function renderChart(){
 function renderDeals(){
  const q=document.getElementById("dealSearch").value.toLowerCase();
  const cat=document.getElementById("dealCategory").value;
- const list=projects.filter(p=>p.title.toLowerCase().includes(q)&&(cat==="all"||p.category===cat));
- document.getElementById("dealInfo").textContent="Показано "+list.length+" из "+projects.length+" записей RSS. Это не подтверждённые сделки.";
+ const list=projects.filter(p=>
+  p.title.toLowerCase().includes(q)&&(cat==="all"||p.category===cat)
+ );
+ document.getElementById("dealInfo").textContent=
+  "Показано "+list.length+" из "+projects.length+" записей RSS. Это не подтверждённые сделки.";
  const body=document.getElementById("dealRows");
- if(!list.length){body.innerHTML='<tr><td colspan="5">Записей не найдено.</td></tr>';return;}
+ if(!list.length){
+  body.innerHTML='<tr><td colspan="5">Записей не найдено.</td></tr>';
+  return;
+ }
  body.innerHTML=list.map(p=>`
   <tr>
    <td><b>${escapeHTML(p.title)}</b><div class="muted">${escapeHTML(p.category)}</div></td>
@@ -577,6 +614,113 @@ function renderDeals(){
    <td>${p.steam?escapeHTML(p.steam.steam_match):"—"}</td>
    <td>${p.steam?'<span class="tag">Возможное совпадение</span>':'<span class="tag">Не проверено</span>'}</td>
   </tr>`).join("");
+}
+function moneyUSD(value){
+ const n=Number(value);
+ return Number.isFinite(n)?"$"+n.toFixed(2):"—";
+}
+async function cheapSharkFetch(path){
+ const response=await fetch(CHEAPSHARK_API+path,{method:"GET",cache:"no-store"});
+ if(response.status===429)
+  throw new Error("CheapShark временно ограничил запросы. Подожди немного и попробуй снова.");
+ if(!response.ok)throw new Error("CheapShark ответил HTTP "+response.status);
+ return response.json();
+}
+async function getCheapSharkStores(){
+ if(cheapSharkStores)return cheapSharkStores;
+ const rows=await cheapSharkFetch("/stores");
+ cheapSharkStores=Array.isArray(rows)?
+  Object.fromEntries(rows.map(x=>[String(x.storeID),x.storeName])):{};
+ return cheapSharkStores;
+}
+async function searchCheapShark(){
+ if(cheapSharkBusy)return;
+ const input=document.getElementById("marketSearch");
+ const status=document.getElementById("marketStatus");
+ const rows=document.getElementById("marketRows");
+ const details=document.getElementById("marketDetails");
+ const query=input.value.trim();
+ if(query.length<2){
+  status.textContent="Введи хотя бы 2 символа.";
+  return;
+ }
+ cheapSharkBusy=true;
+ const button=document.getElementById("marketSearchBtn");
+ button.disabled=true;
+ button.textContent="Ищу...";
+ status.textContent="Отправляю один поисковый запрос в CheapShark...";
+ rows.innerHTML='<tr><td colspan="3">Загрузка...</td></tr>';
+ details.innerHTML="";
+ log("Поиск CheapShark по запросу: "+query,"blue");
+ try{
+  const found=await cheapSharkFetch(
+   "/games?title="+encodeURIComponent(query)+"&limit=10"
+  );
+  if(!Array.isArray(found)||!found.length){
+   rows.innerHTML='<tr><td colspan="3">Ничего не найдено. Попробуй другое название.</td></tr>';
+   status.textContent="Поиск завершён: результатов нет.";
+   log("CheapShark: совпадений по запросу не найдено.","orange");
+   return;
+  }
+  rows.innerHTML=found.map(g=>{
+   const title=escapeHTML(g.external||"Игра без названия");
+   const price=moneyUSD(g.cheapest);
+   const id=escapeHTML(g.gameID);
+   return `<tr><td><b>${title}</b></td><td>${price}</td><td><button class="btn" type="button" data-cs-game="${id}">Магазины</button></td></tr>`;
+  }).join("");
+  status.textContent="Найдено игр: "+found.length+". Нажми «Магазины», чтобы загрузить цены выбранной игры.";
+  log("CheapShark: найдено игр: "+found.length,"green");
+ }catch(error){
+  rows.innerHTML='<tr><td colspan="3">Не удалось получить данные.</td></tr>';
+  status.textContent=error.message+" Проверь подключение и повтори позже.";
+  log("CheapShark: "+error.message,"red");
+ }finally{
+  cheapSharkBusy=false;
+  button.disabled=false;
+  button.textContent="Найти цены";
+ }
+}
+async function loadCheapSharkGame(gameId){
+ const status=document.getElementById("marketStatus");
+ const details=document.getElementById("marketDetails");
+ details.innerHTML='<p class="muted">Загружаю цены магазинов...</p>';
+ try{
+  const [game,stores]=await Promise.all([
+   cheapSharkFetch("/games?id="+encodeURIComponent(gameId)),
+   getCheapSharkStores()
+  ]);
+  const deals=Array.isArray(game.deals)?
+   game.deals.slice().sort((a,b)=>Number(a.price)-Number(b.price)):[];
+  if(!deals.length){
+   details.innerHTML='<p class="muted">Для этой игры сейчас нет списка предложений.</p>';
+   return;
+  }
+  details.innerHTML=
+   `<h3 class="heading">${escapeHTML(game.info?.title||"Цены магазинов")}</h3>
+   <table style="min-width:520px">
+    <thead><tr><th>МАГАЗИН</th><th>ТЕКУЩАЯ ЦЕНА</th><th>ОБЫЧНАЯ ЦЕНА</th><th>СКИДКА</th><th>ССЫЛКА</th></tr></thead>
+    <tbody>${deals.map(d=>{
+     const store=escapeHTML(stores[String(d.storeID)]||("Магазин #"+d.storeID));
+     const savings=Number(d.savings);
+     const savingText=Number.isFinite(savings)?
+      Math.max(0,savings).toFixed(1)+"%":"—";
+     const url="https://www.cheapshark.com/redirect?dealID="+encodeURIComponent(d.dealID||"");
+     return `<tr>
+      <td>${store}</td>
+      <td class="green-text">${moneyUSD(d.price)}</td>
+      <td>${moneyUSD(d.retailPrice)}</td>
+      <td>${savingText}</td>
+      <td><a class="tag" href="${url}" target="_blank" rel="noopener noreferrer">Открыть</a></td>
+     </tr>`;
+    }).join("")}</tbody>
+   </table>`;
+  status.textContent="Цены получены: "+deals.length+" предложений. Данные CheapShark, валюта USD.";
+  log("CheapShark: загружены цены магазинов для игры "+(game.info?.title||gameId),"green");
+ }catch(error){
+  details.innerHTML='<p class="muted">Не удалось загрузить цены магазинов.</p>';
+  status.textContent=error.message;
+  log("CheapShark: "+error.message,"red");
+ }
 }
 function addHistory(p){
  const record={id:p.id,title:p.title,date:new Date().toLocaleString("ru-RU")};
@@ -635,33 +779,50 @@ async function startScan(){
 }
 function showPage(name){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.page===name));
+ document.querySelectorAll(".tab").forEach(t=>
+  t.classList.toggle("active",t.dataset.page===name)
+ );
  const page=document.getElementById("page-"+name);
  if(page)page.classList.add("active");
  window.scrollTo({top:0,behavior:"smooth"});
 }
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
-document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.goto)));
-document.getElementById("topStart").addEventListener("click",()=>{showPage("terminal");startScan();});
+document.querySelectorAll(".tab").forEach(b=>
+ b.addEventListener("click",()=>showPage(b.dataset.page))
+);
+document.querySelectorAll("[data-goto]").forEach(b=>
+ b.addEventListener("click",()=>showPage(b.dataset.goto))
+);
+document.getElementById("topStart").addEventListener("click",()=>{
+ showPage("terminal");startScan();
+});
 document.getElementById("terminalStart").addEventListener("click",startScan);
 document.getElementById("reloadDeals").addEventListener("click",loadFeeds);
 document.getElementById("dealSearch").addEventListener("input",renderDeals);
 document.getElementById("dealCategory").addEventListener("change",renderDeals);
 document.getElementById("menuButton").addEventListener("click",()=>{
- const tabs=document.querySelector(".tabs");
- tabs.scrollIntoView({behavior:"smooth",block:"center"});
+ document.querySelector(".tabs").scrollIntoView({behavior:"smooth",block:"center"});
 });
 document.getElementById("chartDays").addEventListener("click",()=>{
  document.getElementById("chartDays").classList.add("active");
  document.getElementById("chartWeeks").classList.remove("active");
- document.getElementById("chartDescription").textContent="Показана активность анализов за последние 7 дней.";
+ document.getElementById("chartDescription").textContent=
+  "Показана активность анализов за последние 7 дней.";
  renderChart();
 });
 document.getElementById("chartWeeks").addEventListener("click",()=>{
  document.getElementById("chartWeeks").classList.add("active");
  document.getElementById("chartDays").classList.remove("active");
- document.getElementById("chartDescription").textContent="Для недельного графика пока недостаточно накопленной истории. Показаны последние 7 дней.";
+ document.getElementById("chartDescription").textContent=
+  "Для недельного графика пока недостаточно накопленной истории. Показаны последние 7 дней.";
  renderChart();
+});
+document.getElementById("marketSearchBtn").addEventListener("click",searchCheapShark);
+document.getElementById("marketSearch").addEventListener("keydown",e=>{
+ if(e.key==="Enter")searchCheapShark();
+});
+document.getElementById("marketRows").addEventListener("click",e=>{
+ const button=e.target.closest("[data-cs-game]");
+ if(button)loadCheapSharkGame(button.dataset.csGame);
 });
 updateBalance();
 updateStats();
