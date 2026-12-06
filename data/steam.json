@@ -1,5 +1,14 @@
 [
   {
+    "itch_title": "Cozy Cafe new Version [Free]",
+    "steam_match": null,
+    "similarity": null,
+    "steam_price": null,
+    "currency": null,
+    "steam_url": null,
+    "status": "not_found"
+  },
+  {
     "itch_title": "Blightfall-Z [Free] [Survival] [Windows]",
     "steam_match": null,
     "similarity": null,
@@ -163,15 +172,6 @@
   },
   {
     "itch_title": "Salvation [Free] [Platformer]",
-    "steam_match": null,
-    "similarity": null,
-    "steam_price": null,
-    "currency": null,
-    "steam_url": null,
-    "status": "not_found"
-  },
-  {
-    "itch_title": "Philslots [Free] [Card Game]",
     "steam_match": null,
     "similarity": null,
     "steam_price": null,
