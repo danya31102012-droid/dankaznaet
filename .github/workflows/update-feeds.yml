@@ -1,11 +1,12 @@
 
-name: Update itch.io RSS feeds
+name: Update RSS and Steam prices
 
 on:
   workflow_dispatch:
   push:
     paths:
       - ".github/workflows/update-feeds.yml"
+      - "scripts/update_steam.py"
   schedule:
     - cron: "0 */6 * * *"
 
@@ -26,28 +27,34 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Download RSS feeds
+      - name: Download itch.io RSS feeds
         run: |
           curl -fLsS https://itch.io/feed/new.xml -o /tmp/new.xml
           curl -fLsS https://itch.io/feed/sales.xml -o /tmp/sales.xml
 
-      - name: Save updated feeds
+      - name: Save RSS feeds
+        run: |
+          mkdir -p data
+          cp /tmp/new.xml data/new.xml
+          cp /tmp/sales.xml data/sales.xml
+
+      - name: Search Steam prices
+        run: |
+          python scripts/update_steam.py
+
+      - name: Save updated data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git fetch origin "$GITHUB_REF_NAME"
-          git reset --hard "origin/$GITHUB_REF_NAME"
+          git reset --soft "origin/$GITHUB_REF_NAME"
 
-          mkdir -p data
-          cp /tmp/new.xml data/new.xml
-          cp /tmp/sales.xml data/sales.xml
-
-          git add data/new.xml data/sales.xml
+          git add data/new.xml data/sales.xml data/steam.json
 
           if ! git diff --cached --quiet; then
-            git commit -m "Update itch.io RSS feeds"
+            git commit -m "Update RSS and Steam prices"
             git push origin "HEAD:$GITHUB_REF_NAME"
           else
-            echo "RSS feeds have not changed."
+            echo "No data changes."
           fi
