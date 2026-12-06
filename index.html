@@ -7,353 +7,421 @@
 <title>DankaZnaet AI — Кабинет</title>
 <style>
 :root{
- --bg:#080a15;--panel:#191d2a;--panel2:#111522;
- --border:#303442;--text:#eef1f8;--muted:#929bad;
- --blue:#2868f5;--blue2:#4388ff;--green:#48d49b;--red:#ff596d;
+ --bg:#080b17;--panel:#191d29;--panel2:#111522;
+ --border:#303544;--text:#e9edf7;--muted:#929caf;
+ --blue:#2868f5;--blue2:#438aff;--green:#42c990;
+ --red:#ff5269;--orange:#f5a623;
 }
 *{box-sizing:border-box}
 body{
- margin:0;background:linear-gradient(120deg,#090c1b,#080a14);
+ margin:0;background:linear-gradient(120deg,#0b1022,#080b17 65%);
  color:var(--text);font-family:Arial,sans-serif;font-size:14px
 }
 button,input,select{font:inherit}
 button{cursor:pointer}
 .top{
- height:64px;background:#090c19;border-bottom:1px solid #292d3c;
+ height:64px;background:#0b0e1c;border-bottom:1px solid #252b3b;
  display:flex;align-items:center;justify-content:space-between;
- padding:0 22px
+ padding:0 20px;position:sticky;top:0;z-index:10
 }
-.brand{display:flex;align-items:center;gap:10px}
-.logo{
- width:27px;height:27px;border-radius:50%;
- background:linear-gradient(140deg,#9b8cff,#2868f5);
- display:grid;place-items:center;font-weight:bold
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{
+ width:31px;height:31px;border-radius:50%;
+ background:linear-gradient(135deg,#a4d7ff,#7552d9);
+ display:grid;place-items:center;font-weight:bold;color:white
 }
-.brand-title{font-size:12px;font-weight:bold}
-.brand-sub{font-size:10px;color:#a1aabe;letter-spacing:2px;margin-top:3px}
-.hamburger{background:none;border:0;color:#e5e9f4;font-size:28px}
-.wrap{max-width:1200px;margin:auto;padding:20px 16px}
-.profile{display:flex;align-items:center;gap:13px;margin:5px 0 17px}
+.logo-title{font-size:13px;font-weight:bold}
+.logo-sub{font-size:9px;color:#a1aabe;letter-spacing:2px;margin-top:3px}
+.hamb{background:none;border:0;color:#dce4f5;font-size:27px}
+.wrap{max-width:1250px;margin:auto;padding:16px}
+.profile{display:flex;align-items:center;gap:12px;margin:9px 0 15px}
 .avatar{
  width:48px;height:48px;border-radius:50%;
- background:linear-gradient(140deg,#367fff,#173fae);
- display:grid;place-items:center;font-size:20px;font-weight:bold
+ display:grid;place-items:center;background:linear-gradient(140deg,#347fff,#1644b6);
+ font-size:19px;font-weight:bold
 }
-.name{font-size:17px;font-weight:bold}
-.sub{color:var(--muted);font-size:12px;margin-top:6px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.name{font-weight:bold;font-size:16px}
+.plan{font-size:12px;color:var(--muted);margin-top:5px}
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.pill{
+ display:flex;align-items:center;gap:8px;padding:12px 15px;
+ background:#141927;border:1px solid #343a4b;border-radius:30px;
+ color:#e7ebf5
+}
+.token-dot{width:9px;height:9px;background:var(--red);border-radius:50%}
 .btn{
- padding:12px 16px;border:1px solid #34394a;border-radius:25px;
- background:#151927;color:#e8ecf6;font-weight:bold
+ color:white;border:1px solid #3b465e;border-radius:30px;
+ background:#171d2d;padding:11px 16px;font-weight:bold
 }
-.btn.primary{background:linear-gradient(110deg,#2868f5,#397fff);border-color:#397fff}
+.btn.primary{background:linear-gradient(110deg,#3988ff,#174bd8);border-color:#347aff}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-.balance{
- padding:12px 17px;border-radius:25px;border:1px solid #34394a;
- background:#151927;display:flex;align-items:center;gap:9px
-}
-.balance strong{font-weight:normal}
-.balance .coins{color:#fff}
-.balance .demo{color:#ff6478;font-size:12px}
 .tabs{
- display:flex;gap:4px;overflow-x:auto;white-space:nowrap;
- background:#171b28;border:1px solid #34394a;border-radius:15px;
- padding:5px;margin-bottom:20px
+ display:flex;gap:5px;overflow-x:auto;padding:5px;
+ border:1px solid #353b4c;background:#151925;border-radius:15px;
+ margin-bottom:20px;scrollbar-width:none
 }
 .tab{
- padding:12px 15px;border:0;border-radius:11px;
- background:transparent;color:#a4adbf;font-weight:bold
+ flex:1;min-width:105px;border:0;border-radius:10px;
+ background:transparent;color:#9da7bb;padding:13px 10px;
+ font-weight:bold;white-space:nowrap
 }
 .tab.active{background:#252b3b;color:white;box-shadow:inset 0 -2px #367dff}
-.tab span{font-size:17px;margin-right:7px}
+.tab.active .tabicon{color:#438aff}
+.tabicon{font-size:19px;margin-right:6px;vertical-align:middle}
 .page{display:none}
 .page.active{display:block}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
-.stat{
- background:linear-gradient(145deg,#1c202d,#121622);
- border:1px solid #343846;border-radius:16px;padding:17px
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.card{
+ background:linear-gradient(145deg,#1c202c,#121622);
+ border:1px solid #343947;border-radius:16px;padding:17px;margin-bottom:13px;
+ box-shadow:0 5px 15px #0002
 }
 .stat-label{font-size:11px;color:#a0a9ba}
-.stat-value{font-size:24px;font-weight:bold;margin-top:13px}
-.green{color:var(--green)}.blue{color:#5791ff}.muted{color:var(--muted)}
-.panel{
- background:linear-gradient(145deg,#1b1f2c,#111521);
- border:1px solid #343846;border-radius:16px;padding:18px;margin-bottom:16px
-}
-.eyebrow{font-size:10px;letter-spacing:1.5px;color:#9da7bb;margin-bottom:5px}
-.heading{font-size:17px;font-weight:bold;margin:0 0 9px}
-.description{font-size:12px;color:var(--muted);line-height:1.6}
+.stat-value{font-size:24px;font-weight:bold;margin-top:12px}
+.green{color:var(--green)}.blue{color:#4d8cff}.orange{color:var(--orange)}
+.smallcap{font-size:10px;color:#a1aabe;letter-spacing:1.5px;margin-bottom:6px}
+.heading{font-size:17px;font-weight:bold;margin:0 0 7px}
+.muted{color:var(--muted);font-size:12px;line-height:1.6}
 .chart-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.chart{
- height:210px;position:relative;margin-top:20px;
- border-bottom:1px solid #51596a;
- background:repeating-linear-gradient(to bottom,transparent 0,transparent 48px,#303544 49px,#303544 50px)
-}
+.switch{display:flex;background:#111522;border:1px solid #353b4c;border-radius:30px;padding:3px}
+.switch button{border:0;background:transparent;color:#9da7ba;padding:6px 12px;border-radius:20px;font-size:11px}
+.switch button.active{background:#2868f5;color:white}
+.chart{height:210px;width:100%;margin-top:12px}
 .chart svg{width:100%;height:100%;overflow:visible}
-.chart-labels{display:flex;justify-content:space-between;color:#737e91;font-size:11px;margin-top:8px}
-.chart-empty{position:absolute;inset:0;display:grid;place-items:center;color:#7f899c;font-size:12px}
-.flip{padding:13px 0;border-bottom:1px solid #2c3040}
-.flip:last-child{border-bottom:0}
-.flip-top{display:flex;justify-content:space-between;gap:10px}
-.flip-title{font-size:13px}
-.flip-profit{color:var(--green);font-size:12px}
-.flip-detail{font-size:10px;color:#929bad;margin-top:5px}
-.empty{
- padding:24px 12px;text-align:center;color:#929bad;
- border:1px dashed #3b4152;border-radius:12px;line-height:1.7
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px;font-size:12px}
+th{
+ text-align:left;color:#9ba5b8;font-size:10px;letter-spacing:1px;
+ font-weight:normal;padding:12px;border-bottom:1px solid #343a49
 }
-.field{margin:12px 0}
-.field label{display:block;color:#aab3c5;font-size:12px;margin-bottom:6px}
+td{padding:13px 12px;border-bottom:1px solid #2b3040;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.green-text{color:var(--green)}.orange-text{color:var(--orange)}
+.tag{font-size:10px;color:#a9caff;background:#172b4c;border:1px solid #304c78;padding:4px 7px;border-radius:20px}
 input,select{
- width:100%;background:#0d1220;border:1px solid #363d50;
- border-radius:10px;color:white;padding:12px
+ width:100%;background:#0d1220;color:white;border:1px solid #343b4c;
+ padding:12px;border-radius:10px;margin:7px 0 13px
 }
-.project{
- border:1px solid #343b4e;background:#111725;
- border-radius:12px;padding:14px;margin-top:10px
+label{font-size:12px;color:#aab4c7}
+.terminal{
+ background:#080d19;border:1px solid #30405b;border-radius:13px;
+ padding:13px;height:560px;overflow:auto;
+ font:11px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;
+ color:#9ba6ba;white-space:pre-wrap;overflow-wrap:anywhere
 }
-.project-title{font-weight:bold;line-height:1.5}
-.project-meta{font-size:11px;color:var(--muted);margin:7px 0}
-.tag{
- display:inline-block;padding:5px 8px;border-radius:20px;
- background:#172a4a;color:#a8caff;font-size:10px;margin:3px 3px 3px 0
+.log-green{color:#32d69b}.log-blue{color:#54a0ff}
+.log-orange{color:#ffb43d}.log-red{color:#ff6378}
+.progress{height:7px;background:#30374a;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress div{height:100%;background:linear-gradient(90deg,#327aff,#46b9ff)}
+.notice{
+ border:1px solid #69562c;background:#302818;color:#f1d18c;
+ border-radius:11px;padding:12px;font-size:12px;line-height:1.6
 }
-.tag.green{background:#123328;color:#71e2b1}
-.result{padding:12px;background:#101e31;border:1px solid #315071;border-radius:10px;margin-top:10px;line-height:1.7}
-.warning{padding:12px;background:#302819;border:1px solid #68532e;border-radius:10px;color:#f2d394;font-size:12px;line-height:1.6}
+.method{
+ border:1px solid #353b4b;background:#151a27;border-radius:12px;
+ padding:14px;text-align:left;color:white;width:100%
+}
+.method.active{border:2px solid #347aff;background:#172440}
+.method strong{display:block;margin:8px 0}
+.method span{font-size:11px;color:#a2acbf}
+.plan-card{border:1px solid #353b4b;border-radius:15px;padding:18px;margin:13px 0;background:linear-gradient(145deg,#1c202d,#111622)}
+.plan-card.current{border-color:#345d9b;background:linear-gradient(145deg,#1b2a49,#111622)}
+.price{font-size:24px;font-weight:bold;float:right}
+.plan-feature{color:#c4cbd8;margin:14px 0;font-size:13px}
+.plan-feature b{color:#438aff;margin-right:8px}
+.history-item{display:flex;justify-content:space-between;gap:12px;padding:14px 5px;border-bottom:1px solid #303544}
+.history-item:last-child{border:0}
+.empty{text-align:center;padding:35px 12px;color:#929caf}
 .hidden{display:none!important}
-footer{text-align:center;color:#68758d;font-size:11px;padding:20px}
-@media(max-width:600px){
- .wrap{padding:13px 10px}
+footer{text-align:center;color:#69758c;font-size:11px;padding:25px}
+@media(max-width:800px){
+ .wrap{padding:12px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .controls{gap:6px}
+ .pill,.btn{padding:10px 12px;font-size:12px}
+ .tabs{margin-bottom:14px}
+ .tab{min-width:95px;font-size:12px;padding:12px 7px}
+}
+@media(max-width:500px){
  .top{padding:0 15px}
- .tabs{margin-bottom:15px}
- .tab{padding:12px 10px;font-size:12px}
- .tab span{margin-right:4px}
- .stat{padding:14px}
- .stat-value{font-size:21px}
- .panel{padding:15px}
- .balance{font-size:12px;padding:11px}
- .actions .btn{padding:11px 12px;font-size:12px}
+ .grid{grid-template-columns:1fr}
+ .stat-value{font-size:22px}
+ .card{padding:14px}
+ .terminal{height:520px;font-size:10px}
 }
 </style>
 </head>
 <body>
 
 <header class="top">
- <div class="brand">
-  <div class="logo">D</div>
+ <div class="logo">
+  <div class="logo-icon">D</div>
   <div>
-   <div class="brand-title">DANKAZNAET</div>
-   <div class="brand-sub">AI DEAL NODE</div>
+   <div class="logo-title">DANKAZNAET</div>
+   <div class="logo-sub">AI DEAL HUNTER</div>
   </div>
  </div>
- <button class="hamburger" id="menuButton">☰</button>
+ <button class="hamb" id="menuButton" aria-label="Меню">☰</button>
 </header>
 
 <div class="wrap">
- <section class="profile">
+ <div class="profile">
   <div class="avatar">D</div>
   <div>
-   <div class="name">Danya</div>
-   <div class="sub">Пробная нода</div>
+   <div class="name">Пользователь</div>
+   <div class="plan">Демо-кабинет</div>
   </div>
- </section>
+ </div>
 
- <section class="actions">
-  <div class="balance">
-   <span style="font-size:20px;color:#4388ff">▣</span>
-   <strong class="coins"><span id="balance">100</span> коинов</strong>
-   <span class="demo">● Демо</span>
-  </div>
-  <button class="btn" id="startBtn">▷ Запустить</button>
-  <button class="btn primary" id="topupBtn">↓ Пополнить</button>
-  <button class="btn" id="withdrawBtn">↑ Вывод</button>
- </section>
+ <div class="controls">
+  <div class="pill">▣ <span id="tokenBalance">100</span> ◉ <span style="color:#ff6378">Демо-токены</span></div>
+  <button class="btn" id="topStart">▷ Запустить</button>
+  <button class="btn primary" data-goto="finance">↓ Пополнить</button>
+  <button class="btn" data-goto="finance">↑ Вывод</button>
+ </div>
 
  <nav class="tabs">
-  <button class="tab active" data-page="overview"><span>▦</span>Обзор</button>
-  <button class="tab" data-page="terminal"><span>▣</span>Терминал</button>
-  <button class="tab" data-page="deals"><span>⇄</span>Сделки</button>
-  <button class="tab" data-page="finances"><span>▤</span>Финансы</button>
-  <button class="tab" data-page="tariff"><span>▧</span>Тариф</button>
+  <button class="tab active" data-page="overview"><span class="tabicon">▦</span>Обзор</button>
+  <button class="tab" data-page="terminal"><span class="tabicon">▣</span>Терминал</button>
+  <button class="tab" data-page="deals"><span class="tabicon">⇄</span>Сделки</button>
+  <button class="tab" data-page="finance"><span class="tabicon">▣</span>Финансы</button>
+  <button class="tab" data-page="tariff"><span class="tabicon">▦</span>Тариф</button>
  </nav>
 
  <!-- ОБЗОР -->
- <main class="page active" id="overview">
-  <section class="stats">
-   <div class="stat">
-    <div class="stat-label">↗ Общий профит</div>
-    <div class="stat-value green" id="totalProfit">0 ₽</div>
+ <section class="page active" id="page-overview">
+  <div class="stats">
+   <div class="card">
+    <div class="stat-label">Загружено проектов</div>
+    <div class="stat-value blue" id="overviewProjects">0</div>
    </div>
-   <div class="stat">
-    <div class="stat-label">％ Дневной ROI</div>
-    <div class="stat-value blue" id="roi">—</div>
+   <div class="card">
+    <div class="stat-label">Возможные совпадения Steam</div>
+    <div class="stat-value blue" id="overviewSteam">0</div>
    </div>
-   <div class="stat">
-    <div class="stat-label">∿ Активные сделки</div>
-    <div class="stat-value" id="activeDeals">0</div>
+   <div class="card">
+    <div class="stat-label">Активные поиски</div>
+    <div class="stat-value" id="overviewActive">0</div>
    </div>
-   <div class="stat">
-    <div class="stat-label">▣ Успешность</div>
-    <div class="stat-value green" id="successRate">—</div>
+   <div class="card">
+    <div class="stat-label">Анализы в истории</div>
+    <div class="stat-value green" id="overviewHistory">0</div>
    </div>
-  </section>
+  </div>
 
-  <section class="panel">
+  <div class="card">
    <div class="chart-head">
     <div>
-     <div class="eyebrow">АНАЛИТИКА</div>
-     <h2 class="heading">Рост профита</h2>
+     <div class="smallcap">АНАЛИТИКА</div>
+     <h2 class="heading">Активность поиска</h2>
     </div>
-    <span class="tag">Демо</span>
+    <div class="switch">
+     <button class="active" id="chartDays">Дни</button>
+     <button id="chartWeeks">Недели</button>
+    </div>
    </div>
-   <div class="chart" id="profitChart">
-    <div class="chart-empty">Пока нет подтверждённых сделок</div>
+   <div class="chart">
+    <svg viewBox="0 0 700 190" preserveAspectRatio="none">
+     <defs>
+      <linearGradient id="area" x1="0" x2="0" y1="0" y2="1">
+       <stop offset="0%" stop-color="#438aff" stop-opacity=".28"/>
+       <stop offset="100%" stop-color="#438aff" stop-opacity="0"/>
+      </linearGradient>
+     </defs>
+     <g stroke="#303747" stroke-width="1">
+      <path d="M45 25H690 M45 75H690 M45 125H690 M45 165H690"/>
+     </g>
+     <g fill="#7e899e" font-size="12">
+      <text x="5" y="29">100</text><text x="12" y="79">75</text>
+      <text x="12" y="129">50</text><text x="12" y="169">0</text>
+     </g>
+     <path id="chartArea" d="M45 165 L690 165 L690 165 Z" fill="url(#area)"/>
+     <path id="chartLine" d="M45 165 L690 165" fill="none" stroke="#438aff" stroke-width="3"/>
+     <g fill="#7e899e" font-size="11">
+      <text x="45" y="185">1</text><text x="150" y="185">2</text>
+      <text x="255" y="185">3</text><text x="360" y="185">4</text>
+      <text x="465" y="185">5</text><text x="570" y="185">6</text>
+      <text x="680" y="185">7</text>
+     </g>
+    </svg>
    </div>
-   <div class="chart-labels"><span>1д</span><span>3д</span><span>5д</span><span>7д</span><span>9д</span><span>12д</span></div>
-   <p class="description">График будет заполняться после появления подтверждённых результатов. Расчётные примеры не учитываются как реальная прибыль.</p>
-  </section>
+   <div class="muted" id="chartDescription">График показывает количество анализов, сохранённых в истории. При отсутствии данных линия остаётся на нуле.</div>
+  </div>
 
-  <section class="panel">
-   <div class="eyebrow">ЛЕНТА</div>
-   <h2 class="heading">Последние флипы</h2>
-   <div id="recentFlips" class="empty">
-    Пока нет подтверждённых сделок.<br>
-    Найденные RSS-записи не считаются сделками.
-   </div>
-  </section>
- </main>
+  <div class="card">
+   <div class="smallcap">ЛЕНТА</div>
+   <h2 class="heading">Последние анализы</h2>
+   <div id="latestHistory" class="muted">Пока нет сохранённых анализов.</div>
+  </div>
+ </section>
 
  <!-- ТЕРМИНАЛ -->
- <main class="page" id="terminal">
-  <section class="panel">
-   <div class="eyebrow">AI DEAL HUNTER</div>
-   <h2 class="heading">Терминал поиска</h2>
-   <p class="description">Поиск цифровых проектов по RSS itch.io и предварительное сопоставление со Steam.</p>
-   <button class="btn primary" id="loadBtn">Запустить поиск</button>
-   <p class="description" id="status">Ожидание запуска.</p>
-  </section>
-
-  <section class="panel">
-   <h2 class="heading">Фильтры</h2>
-   <div class="field">
-    <label>Название проекта</label>
-    <input id="search" placeholder="Например, название игры">
+ <section class="page" id="page-terminal">
+  <div class="card" style="background:linear-gradient(120deg,#1b2b4d,#121725)">
+   <div class="chart-head">
+    <div>
+     <div class="smallcap">ИИ-ТЕРМИНАЛ</div>
+     <b>Модуль анализа DankaZnaet AI</b>
+     <div class="muted">RSS itch.io · Предварительные данные Steam</div>
+    </div>
+    <button class="btn primary" id="terminalStart">▷ Запустить ИИ</button>
    </div>
-   <div class="field">
-    <label>Категория</label>
-    <select id="category">
-     <option value="all">Все категории</option>
-     <option value="game">Инди-игры</option>
-     <option value="asset">Графика и ассеты</option>
-     <option value="software">Программы и инструменты</option>
-    </select>
-   </div>
-   <div class="description" id="count">Проекты ещё не загружены.</div>
-   <div id="projects"></div>
-  </section>
-
-  <section class="panel hidden" id="reportPanel">
-   <div class="eyebrow">АНАЛИЗ ПРОЕКТА</div>
-   <h2 class="heading">Подробный анализ</h2>
-   <div id="report"></div>
-  </section>
-
-  <section class="panel">
-   <div class="eyebrow">СРАВНЕНИЕ</div>
-   <h2 class="heading">Похожие проекты</h2>
-   <div id="comparisons" class="description">Выбери проект в результатах поиска.</div>
-  </section>
- </main>
+   <div style="margin-top:18px" class="muted">Состояние загрузки данных</div>
+   <div class="progress"><div id="terminalProgress" style="width:0%"></div></div>
+   <div class="muted" id="terminalStatus">Ожидание запуска</div>
+  </div>
+  <div class="terminal" id="terminalLog">[СИСТЕМА] DankaZnaet AI 7.1 готов.
+[ИНФО] Ожидание команды пользователя.
+[ИНФО] Автоматические покупки и продажи отключены.
+</div>
+  <div class="notice" style="margin-top:12px">
+   Терминал отображает реальные события загрузки и анализа RSS. Он не подключён к торговым аккаунтам и не выполняет покупки или продажи.
+  </div>
+ </section>
 
  <!-- СДЕЛКИ -->
- <main class="page" id="deals">
-  <section class="panel">
-   <div class="eyebrow">DEAL MONITOR</div>
-   <h2 class="heading">Сделки</h2>
-   <p class="description">Здесь должны отображаться подтверждённые возможности покупки и продажи с проверенными ценами и условиями.</p>
-   <div class="empty">
-    <div style="font-size:28px;margin-bottom:8px">⇄</div>
-    Подтверждённых сделок пока нет.<br>
-    RSS-записи и совпадения Steam не являются сделками.
+ <section class="page" id="page-deals">
+  <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+   <div class="card">
+    <div class="stat-label">Записей в ленте</div>
+    <div class="stat-value blue" id="dealCount">0</div>
    </div>
-  </section>
- </main>
+   <div class="card">
+    <div class="stat-label">Совпадения Steam</div>
+    <div class="stat-value" id="dealSteam">0</div>
+   </div>
+   <div class="card">
+    <div class="stat-label">Подтверждённые сделки</div>
+    <div class="stat-value green">0</div>
+   </div>
+  </div>
+  <div class="card">
+   <div class="chart-head">
+    <div>
+     <div class="smallcap">РЕЗУЛЬТАТЫ СКАНИРОВАНИЯ</div>
+     <h2 class="heading">Найденные предложения</h2>
+    </div>
+    <button class="btn" id="reloadDeals">↻ Обновить</button>
+   </div>
+   <input id="dealSearch" placeholder="Поиск по названию...">
+   <select id="dealCategory">
+    <option value="all">Все категории</option>
+    <option value="game">Инди-игры</option>
+    <option value="asset">Графика и ассеты</option>
+    <option value="software">Программы и инструменты</option>
+   </select>
+   <div class="muted" id="dealInfo">Загрузка данных...</div>
+   <div class="table-wrap">
+    <table>
+     <thead><tr>
+      <th>АКТИВ</th><th>ИСТОЧНИК</th><th>ЦЕНА</th>
+      <th>STEAM</th><th>СТАТУС</th>
+     </tr></thead>
+     <tbody id="dealRows"><tr><td colspan="5">Загрузка...</td></tr></tbody>
+    </table>
+   </div>
+  </div>
+  <div class="notice">
+   Записи RSS и совпадения Steam — это источники для исследования, а не готовые сделки. Здесь не отображается выдуманная скидка или прибыль.
+  </div>
+ </section>
 
  <!-- ФИНАНСЫ -->
- <main class="page" id="finances">
-  <section class="panel">
-   <div class="eyebrow">FINANCE</div>
-   <h2 class="heading">Финансы</h2>
-   <div class="stats">
-    <div class="stat">
-     <div class="stat-label">Баланс коинов</div>
-     <div class="stat-value blue"><span id="financeBalance">100</span></div>
-    </div>
-    <div class="stat">
-     <div class="stat-label">Подтверждённая прибыль</div>
-     <div class="stat-value green">0 ₽</div>
-    </div>
+ <section class="page" id="page-finance">
+  <div class="card">
+   <div class="stat-label">Демо-баланс</div>
+   <div class="stat-value">0 ₽</div>
+   <div class="muted">Реальные денежные средства не подключены.</div>
+  </div>
+  <div class="card">
+   <div class="stat-label">Демо-токены</div>
+   <div class="stat-value blue" id="financeTokens">100</div>
+   <div class="muted">Это тестовые единицы интерфейса, не деньги.</div>
+  </div>
+  <div class="card">
+   <h2 class="heading">Пополнение</h2>
+   <p class="muted">В демонстрационной версии оплата не подключена.</p>
+   <div class="grid">
+    <button class="method active" type="button">
+     <span>▣</span><strong>Демо-режим</strong><span>Без оплаты</span>
+    </button>
+    <button class="method" type="button" disabled>
+     <span>◉</span><strong>Реальная оплата</strong><span>Не подключена</span>
+    </button>
    </div>
-   <p class="description">Коины здесь демонстрационные. Пополнение и вывод реальных денег не подключены.</p>
-  </section>
-
-  <section class="panel">
-   <h2 class="heading">Калькулятор разницы</h2>
-   <div class="field"><label>Цена покупки, ₽</label><input id="buy" type="number" min="0" placeholder="0"></div>
-   <div class="field"><label>Цена продажи, ₽</label><input id="sell" type="number" min="0" placeholder="0"></div>
-   <div class="field"><label>Комиссии и расходы, ₽</label><input id="fees" type="number" min="0" value="0"></div>
-   <button class="btn primary" id="calculateBtn">Рассчитать</button>
-   <div class="result hidden" id="calcResult"></div>
-   <p class="description">Это только математический расчёт. Он не подтверждает возможность перепродажи товара.</p>
-  </section>
-
-  <section class="panel">
-   <h2 class="heading">История анализов</h2>
-   <div id="history" class="description">История пока пустая.</div>
-  </section>
- </main>
+   <label>Сумма для демонстрации</label>
+   <input value="0 ₽" disabled>
+   <button class="btn primary" style="width:100%" disabled>Оплата недоступна</button>
+  </div>
+  <div class="card">
+   <h2 class="heading">Вывод средств</h2>
+   <p class="muted">Выплаты не поддерживаются. Сайт не хранит банковские или криптовалютные реквизиты.</p>
+   <button class="btn" style="width:100%" disabled>Вывод недоступен</button>
+  </div>
+  <div class="card">
+   <h2 class="heading">История операций</h2>
+   <div class="empty">Денежных операций пока нет.</div>
+  </div>
+  <div class="notice">
+   Финансовый раздел демонстрационный. Не вводи сюда данные банковских карт, пароли или криптокошельки.
+  </div>
+ </section>
 
  <!-- ТАРИФ -->
- <main class="page" id="tariff">
-  <section class="panel">
-   <div class="eyebrow">SUBSCRIPTION</div>
-   <h2 class="heading">Тариф</h2>
-   <div class="project">
-    <span class="tag green">Текущий режим</span>
-    <h2 style="margin:12px 0">DEMO</h2>
-    <p class="description">Демонстрационная версия DankaZnaet AI.</p>
-    <ul class="description">
-     <li>Просмотр RSS-записей</li>
-     <li>Предварительное сопоставление со Steam</li>
-     <li>Фильтрация и поиск</li>
-     <li>Анализ проектов</li>
-     <li>Ручной калькулятор</li>
-    </ul>
-   </div>
-   <p class="description">Платные подписки и реальные платежи пока не подключены.</p>
-  </section>
- </main>
+ <section class="page" id="page-tariff">
+  <div class="card" style="border-color:#345d9b">
+   <div class="smallcap">ТЕКУЩИЙ РЕЖИМ</div>
+   <h2 class="heading">Демо-версия</h2>
+   <div class="muted">Загрузка RSS вручную · Анализ проектов · Предварительные совпадения Steam</div>
+  </div>
+  <div class="plan-card current">
+   <span class="price">0 ₽<small style="font-size:12px;color:#9da8ba">/мес</small></span>
+   <b>Starter Demo</b>
+   <p class="muted">Тестовый режим</p>
+   <div class="plan-feature"><b>▣</b>Базовый анализ проектов</div>
+   <div class="plan-feature"><b>◴</b>Ручное обновление данных</div>
+   <div class="plan-feature"><b>◎</b>История анализов в браузере</div>
+   <button class="btn" style="width:100%" disabled>Активен</button>
+  </div>
+  <div class="plan-card">
+   <span class="price">299 ₽<small style="font-size:12px;color:#9da8ba">/мес</small></span>
+   <b>Pro AI</b>
+   <p class="muted">Концепт будущего тарифа</p>
+   <div class="plan-feature"><b>▣</b>Расширенная аналитика</div>
+   <div class="plan-feature"><b>◴</b>Более частое обновление</div>
+   <div class="plan-feature"><b>◎</b>Дополнительные фильтры</div>
+   <button class="btn" style="width:100%" disabled>Пока недоступен</button>
+  </div>
+  <div class="plan-card">
+   <span class="price">599 ₽<small style="font-size:12px;color:#9da8ba">/мес</small></span>
+   <b>Enterprise</b>
+   <p class="muted">Концепт будущего тарифа</p>
+   <div class="plan-feature"><b>▣</b>Расширенные отчёты</div>
+   <div class="plan-feature"><b>◴</b>Дополнительные источники</div>
+   <div class="plan-feature"><b>◎</b>Расширенные настройки</div>
+   <button class="btn" style="width:100%" disabled>Пока недоступен</button>
+  </div>
+  <div class="notice">Цены показаны как макет будущих тарифов. Подписки и списание денег не работают.</div>
+ </section>
 </div>
 
-<footer>DankaZnaet AI · Demo cabinet · Version 7.1</footer>
+<footer>DankaZnaet AI 7.1 · Демонстрационный кабинет</footer>
 
 <script>
 "use strict";
 
-const FEEDS={
- new:"./data/new.xml",
- sales:"./data/sales.xml"
-};
-const STEAM_FILE="./data/steam.json";
 const STORAGE_KEY="dankaznaet_v6";
 const OLD_KEYS=["dankaznaet_v5","dankaznaet_v4","dankaznaet_v31"];
+const FEEDS={new:"./data/new.xml",sales:"./data/sales.xml"};
+const STEAM_FILE="./data/steam.json";
 
-let state=loadState();
+let state=readState();
 let projects=[];
-let steamRecords=[];
+let steamData=[];
+let scanning=false;
 
-function loadState(){
+function readState(){
  for(const key of [STORAGE_KEY,...OLD_KEYS]){
   try{
    const raw=localStorage.getItem(key);
@@ -364,359 +432,240 @@ function loadState(){
      balance:Number.isFinite(Number(s.balance))?Number(s.balance):100,
      history:Array.isArray(s.history)?s.history:
       (Array.isArray(s.historyItems)?s.historyItems:[]),
-     checked:Array.isArray(s.checked)?s.checked:
-      (Array.isArray(s.chargedDeals)?s.chargedDeals:[])
+     checked:Array.isArray(s.checked)?s.checked:[]
     };
    }
   }catch(e){}
  }
  return{balance:100,history:[],checked:[]};
 }
-
 function saveState(){
  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){}
  updateBalance();
 }
-
 function updateBalance(){
- document.getElementById("balance").textContent=state.balance;
- document.getElementById("financeBalance").textContent=state.balance;
+ document.getElementById("tokenBalance").textContent=state.balance;
+ document.getElementById("financeTokens").textContent=state.balance;
 }
-
-function esc(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
+function escapeHTML(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
-
-function cleanText(value){
- const el=document.createElement("div");
- el.innerHTML=value||"";
- return(el.textContent||el.innerText||"").replace(/\s+/g," ").trim();
-}
-
-function safeURL(value){
- try{
-  const u=new URL(value);
-  if(u.protocol==="https:"||u.protocol==="http:")return u.href;
- }catch(e){}
+function safeURL(s){
+ try{const u=new URL(s);if(["https:","http:"].includes(u.protocol))return u.href;}catch(e){}
  return"";
 }
-
-function getText(item,tag){
- const el=item.getElementsByTagNameNS("*",tag)[0];
+function tagText(item,name){
+ const el=item.getElementsByTagNameNS("*",name)[0];
  return el?el.textContent.trim():"";
 }
-
-function parsePrice(text){
- const value=cleanText(text);
- if(/\bfree\b|бесплатно/i.test(value))
-  return{display:"Бесплатно",amount:0,currency:null};
- const patterns=[
-  {r:/US\$\s?(\d+(?:[.,]\d{1,2})?)/i,c:"USD"},
-  {r:/\$\s?(\d+(?:[.,]\d{1,2})?)/,c:"USD"},
-  {r:/€\s?(\d+(?:[.,]\d{1,2})?)/,c:"EUR"},
-  {r:/£\s?(\d+(?:[.,]\d{1,2})?)/,c:"GBP"},
-  {r:/(\d+(?:[.,]\d{1,2})?)\s?₽/,c:"RUB"},
-  {r:/(\d+(?:[.,]\d{1,2})?)\s?руб/i,c:"RUB"}
- ];
- for(const p of patterns){
-  const m=value.match(p.r);
-  if(m)return{display:m[0],amount:Number(m[1].replace(",",".")),currency:p.c};
- }
- return{display:"Не указана",amount:null,currency:null};
+function clean(s){
+ const el=document.createElement("div");el.innerHTML=s||"";
+ return(el.textContent||"").replace(/\s+/g," ").trim();
 }
-
-function detectCategory(text){
- const s=text.toLowerCase();
- if(/asset|sprite|texture|model|sound effect|music pack|font|иконк|текстур|спрайт|ассет|шрифт|модель/.test(s))return"asset";
- if(/software|tool|plugin|utility|program|editor|программ|утилит|плагин|редактор/.test(s))return"software";
+function getPrice(s){
+ s=clean(s);
+ if(/\bfree\b|бесплатно/i.test(s))return"Бесплатно";
+ const patterns=[/US\$\s?\d+(?:[.,]\d{1,2})?/i,/\$\s?\d+(?:[.,]\d{1,2})?/,/€\s?\d+(?:[.,]\d{1,2})?/,/£\s?\d+(?:[.,]\d{1,2})?/,/\d+(?:[.,]\d{1,2})?\s?₽/,/\d+(?:[.,]\d{1,2})?\s?руб/i];
+ for(const p of patterns){const m=s.match(p);if(m)return m[0];}
+ return"Не указана";
+}
+function categoryOf(s){
+ s=s.toLowerCase();
+ if(/asset|sprite|texture|model|sound effect|music pack|font|иконк|текстур|спрайт|ассет|шрифт/.test(s))return"asset";
+ if(/software|tool|plugin|utility|program|editor|программ|утилит|плагин/.test(s))return"software";
  return"game";
 }
-
-function categoryName(c){
- return{game:"Инди-игра",asset:"Графика и ассеты",software:"Программы и инструменты"}[c]||"Другое";
-}
-
 function parseFeed(xml,source){
  const doc=new DOMParser().parseFromString(xml,"text/xml");
  if(doc.querySelector("parsererror"))throw new Error("Ошибка XML");
  return Array.from(doc.getElementsByTagName("item")).map((item,i)=>{
-  const title=getText(item,"title")||"Без названия";
-  const description=cleanText(getText(item,"description"));
-  const link=safeURL(getText(item,"link"));
-  const date=getText(item,"pubDate");
-  const categories=Array.from(item.getElementsByTagName("category"))
-   .map(x=>x.textContent.trim()).filter(Boolean);
-  const allText=[title,description,categories.join(" ")].join(" ");
-  const id=link||source+"_"+title.toLowerCase()+"_"+i;
-  return{
-   id,title,description,link,date,categories,
-   price:parsePrice(allText),category:detectCategory(allText),source
-  };
+  const title=tagText(item,"title")||"Без названия";
+  const description=clean(tagText(item,"description"));
+  const link=safeURL(tagText(item,"link"));
+  const date=tagText(item,"pubDate");
+  const id=link||source+"_"+title+"_"+i;
+  const cats=Array.from(item.getElementsByTagName("category")).map(x=>x.textContent.trim());
+  let image="";
+  for(const name of ["thumbnail","content","enclosure"]){
+   const el=item.getElementsByTagNameNS("*",name)[0];
+   if(el){image=safeURL(el.getAttribute("url")||el.getAttribute("href")||"");if(image)break;}
+  }
+  return{id,title,description,link,date,cats,source,image,
+   price:getPrice(title+" "+description),category:categoryOf(title+" "+description+" "+cats.join(" "))};
  });
 }
-
-function normalizeTitle(value){
- return String(value||"").toLowerCase().replace(/[^a-zа-яё0-9]/gi,"").trim();
-}
-
+function norm(s){return String(s||"").toLowerCase().replace(/[^a-zа-яё0-9]/gi,"");}
 async function loadSteam(){
  try{
-  const response=await fetch(STEAM_FILE+"?t="+Date.now(),{cache:"no-store"});
-  if(!response.ok)throw new Error("Steam HTTP "+response.status);
-  const data=await response.json();
-  if(!Array.isArray(data))throw new Error("Некорректный JSON");
-  steamRecords=data;
-  return true;
- }catch(e){
-  steamRecords=[];
-  return false;
- }
+  const r=await fetch(STEAM_FILE+"?t="+Date.now(),{cache:"no-store"});
+  if(!r.ok)throw Error("Steam HTTP "+r.status);
+  const data=await r.json();
+  if(!Array.isArray(data))throw Error("Некорректный JSON");
+  steamData=data;
+ }catch(e){steamData=[];log("Steam JSON пока недоступен.","orange");}
 }
-
-function attachSteamMatches(){
+function attachSteam(){
  for(const p of projects){
-  p.steam=null;
-  const record=steamRecords.find(x=>
-   normalizeTitle(x.itch_title)===normalizeTitle(p.title)
-  );
-  if(record&&record.status==="possible_match"&&record.steam_match&&record.steam_url){
-   p.steam=record;
-  }
+  p.steam=steamData.find(x=>
+   norm(x.itch_title)===norm(p.title)&&
+   x.status==="possible_match"&&x.steam_match&&x.steam_url
+  )||null;
  }
 }
-
-function steamHTML(p){
- if(!p.steam)return"";
- const s=p.steam;
- const link=safeURL(s.steam_url);
- const price=s.steam_price!==null&&s.steam_price!==undefined?
-  esc(s.steam_price)+" "+esc(s.currency||""):"Не найдена";
- const similarity=Number(s.similarity);
- const percent=Number.isFinite(similarity)?Math.round(similarity*100):null;
- return`<div class="result">
-  <b>Возможное совпадение Steam</b><br>
-  ${esc(s.steam_match)}<br>
-  ${percent!==null?`<span class="tag">Сходство ${percent}%</span>`:""}
-  <p>Цена Steam: ${price}</p>
-  ${link?`<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">Открыть Steam</a>`:""}
-  <p class="description">Предварительное совпадение, не подтверждённая сделка.</p>
- </div>`;
+function log(message,type=""){
+ const box=document.getElementById("terminalLog");
+ const time=new Date().toLocaleTimeString("ru-RU");
+ const span=document.createElement("span");
+ span.className=type==="green"?"log-green":type==="blue"?"log-blue":type==="orange"?"log-orange":type==="red"?"log-red":"";
+ span.textContent="["+time+"] "+message+"\n";
+ box.appendChild(span);
+ box.scrollTop=box.scrollHeight;
 }
-
-function renderProjects(){
- const q=document.getElementById("search").value.toLowerCase();
- const cat=document.getElementById("category").value;
- const list=projects.filter(p=>
-  p.title.toLowerCase().includes(q)&&(cat==="all"||p.category===cat)
- );
- document.getElementById("count").textContent=
-  "Проектов: "+list.length+" из "+projects.length+". RSS-записи не являются сделками.";
- const box=document.getElementById("projects");
- if(!list.length){
-  box.innerHTML='<div class="empty">Ничего не найдено.</div>';
-  return;
- }
- box.innerHTML=list.map(p=>`
-  <article class="project">
-   <div class="project-title">${esc(p.title)}</div>
-   <div class="project-meta">${esc(categoryName(p.category))} · ${esc(p.source==="new"?"Новая запись":"Распродажа")}</div>
-   <span class="tag">${esc(p.price.display)}</span>
-   ${steamHTML(p)}
-   <div class="actions" style="margin:12px 0 0">
-    <button class="btn primary" data-action="analyze" data-id="${esc(p.id)}">Анализ</button>
-    <button class="btn" data-action="compare" data-id="${esc(p.id)}">Похожие</button>
-    ${p.link?`<button class="btn" data-action="open" data-id="${esc(p.id)}">Источник</button>`:""}
-   </div>
-  </article>
- `).join("");
+function setProgress(n){
+ document.getElementById("terminalProgress").style.width=n+"%";
 }
-
+function updateStats(){
+ document.getElementById("overviewProjects").textContent=projects.length;
+ document.getElementById("overviewSteam").textContent=projects.filter(p=>p.steam).length;
+ document.getElementById("overviewActive").textContent=scanning?1:0;
+ document.getElementById("overviewHistory").textContent=state.history.length;
+ document.getElementById("dealCount").textContent=projects.length;
+ document.getElementById("dealSteam").textContent=projects.filter(p=>p.steam).length;
+ renderHistory();
+ renderChart();
+}
+function renderHistory(){
+ const box=document.getElementById("latestHistory");
+ if(!state.history.length){box.textContent="Пока нет сохранённых анализов.";return;}
+ box.innerHTML=state.history.slice(0,6).map(x=>`
+  <div class="history-item">
+   <div><b>${escapeHTML(x.title)}</b><div class="muted">${escapeHTML(x.date||"")}</div></div>
+   <span class="tag">Анализ</span>
+  </div>`).join("");
+}
+function renderChart(){
+ const count=state.history.length;
+ const vals=Array.from({length:7},(_,i)=>{
+  const d=new Date();d.setDate(d.getDate()-(6-i));
+  const key=d.toLocaleDateString("ru-RU");
+  return state.history.filter(h=>String(h.date||"").startsWith(key)).length;
+ });
+ const max=Math.max(1,...vals);
+ const pts=vals.map((v,i)=>{
+  const x=45+i*(645/6);
+  const y=165-(v/max)*135;
+  return x+","+y;
+ });
+ const line="M"+pts.join(" L");
+ document.getElementById("chartLine").setAttribute("d",line);
+ document.getElementById("chartArea").setAttribute("d",line+" L690 165 L45 165 Z");
+}
+function renderDeals(){
+ const q=document.getElementById("dealSearch").value.toLowerCase();
+ const cat=document.getElementById("dealCategory").value;
+ const list=projects.filter(p=>p.title.toLowerCase().includes(q)&&(cat==="all"||p.category===cat));
+ document.getElementById("dealInfo").textContent="Показано "+list.length+" из "+projects.length+" записей RSS. Это не подтверждённые сделки.";
+ const body=document.getElementById("dealRows");
+ if(!list.length){body.innerHTML='<tr><td colspan="5">Записей не найдено.</td></tr>';return;}
+ body.innerHTML=list.map(p=>`
+  <tr>
+   <td><b>${escapeHTML(p.title)}</b><div class="muted">${escapeHTML(p.category)}</div></td>
+   <td>${escapeHTML(p.source==="new"?"itch.io — новые":"itch.io — распродажа")}</td>
+   <td>${escapeHTML(p.price)}</td>
+   <td>${p.steam?escapeHTML(p.steam.steam_match):"—"}</td>
+   <td>${p.steam?'<span class="tag">Возможное совпадение</span>':'<span class="tag">Не проверено</span>'}</td>
+  </tr>`).join("");
+}
 function addHistory(p){
- const record={
-  id:p.id,title:p.title,
-  date:new Date().toLocaleString("ru-RU"),
-  score:qualityScore(p)
- };
- const old=state.history.find(x=>x.id===p.id);
- if(old)Object.assign(old,record);
- else state.history.unshift(record);
+ const record={id:p.id,title:p.title,date:new Date().toLocaleString("ru-RU")};
+ const index=state.history.findIndex(x=>x.id===p.id);
+ if(index>=0)state.history.splice(index,1);
+ state.history.unshift(record);
  state.history=state.history.slice(0,100);
  saveState();
- renderHistory();
+ updateStats();
 }
-
-function qualityScore(p){
- let score=0;
- if(p.title.length>4)score+=20;
- if(p.description.length>50)score+=25;
- if(p.price.amount!==null)score+=20;
- if(p.categories.length)score+=15;
- if(p.link)score+=20;
- return score;
-}
-
-function analyze(id){
- const p=projects.find(x=>x.id===id);
- if(!p)return;
- addHistory(p);
- const panel=document.getElementById("reportPanel");
- panel.classList.remove("hidden");
- document.getElementById("report").innerHTML=`
-  <h3>${esc(p.title)}</h3>
-  <p class="description">${esc(categoryName(p.category))}</p>
-  <p><b>Цена из RSS:</b> ${esc(p.price.display)}</p>
-  ${steamHTML(p)}
-  <p><b>Дата:</b> ${esc(p.date||"Не указана")}</p>
-  <p><b>Описание:</b><br>${esc(p.description||"Нет описания")}</p>
-  <p><b>Полнота данных:</b> ${qualityScore(p)}/100</p>
-  <div class="warning">Это оценка заполненности записи, а не вероятность заработка. Возможность перепродажи и права на товар не проверены.</div>
-  ${p.link?`<p><a href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">Открыть страницу проекта</a></p>`:""}
- `;
- panel.scrollIntoView({behavior:"smooth"});
-}
-
-function words(text){
- const stop=new Set(["the","and","for","with","from","this","that","your","game","games","free","new","на","для","это","как","или","игра","игры","проект"]);
- return new Set(text.toLowerCase().replace(/[^a-zа-яё0-9 ]/gi," ").split(/\s+/).filter(w=>w.length>2&&!stop.has(w)));
-}
-
-function similarity(a,b){
- const A=words(a.title+" "+a.description);
- const B=words(b.title+" "+b.description);
- if(!A.size||!B.size)return 0;
- let common=0;
- for(const w of A)if(B.has(w))common++;
- return common/(A.size+B.size-common);
-}
-
-function compare(id){
- const base=projects.find(p=>p.id===id);
- if(!base)return;
- const matches=projects.filter(p=>p.id!==base.id)
-  .map(p=>({p,score:similarity(base,p)}))
-  .filter(x=>x.score>=.15)
-  .sort((a,b)=>b.score-a.score).slice(0,8);
- const box=document.getElementById("comparisons");
- if(!matches.length){
-  box.textContent="Похожих записей пока нет.";
-  return;
- }
- box.innerHTML='<div class="warning">Сходство текстов не подтверждает идентичность товаров.</div>'+
- matches.map(x=>`
-  <div class="project">
-   <b>${esc(x.p.title)}</b>
-   <div class="project-meta">Текстовое сходство: ${Math.round(x.score*100)}%</div>
-   <span class="tag">${esc(x.p.price.display)}</span>
-   ${x.p.link?`<p><a href="${esc(x.p.link)}" target="_blank" rel="noopener noreferrer">Источник</a></p>`:""}
-  </div>
- `).join("");
-}
-
 async function loadFeeds(){
- const btn=document.getElementById("loadBtn");
- const start=document.getElementById("startBtn");
- const status=document.getElementById("status");
- btn.disabled=true;start.disabled=true;
- status.textContent="Загружаю RSS и Steam...";
+ const status=document.getElementById("terminalStatus");
+ status.textContent="Загружаю RSS...";
+ log("Начало загрузки RSS.","blue");
+ setProgress(10);
  try{
-  const feeds=await Promise.all(Object.entries(FEEDS).map(async([source,url])=>{
+  const entries=await Promise.all(Object.entries(FEEDS).map(async([source,url])=>{
    const r=await fetch(url+"?t="+Date.now(),{cache:"no-store"});
-   if(!r.ok)throw new Error(source+" HTTP "+r.status);
+   if(!r.ok)throw Error(source+" HTTP "+r.status);
+   log("Получена RSS-лента: "+source,"green");
    return parseFeed(await r.text(),source);
   }));
+  setProgress(60);
   const map=new Map();
-  [...feeds[0],...feeds[1]].forEach(p=>{if(!map.has(p.id))map.set(p.id,p)});
+  [...entries[0],...entries[1]].forEach(p=>{if(!map.has(p.id))map.set(p.id,p);});
   projects=Array.from(map.values());
-  const steamOK=await loadSteam();
-  attachSteamMatches();
-  renderProjects();
-  status.textContent=
-   "Успешно загружено проектов: "+projects.length+
-   ". Возможных совпадений Steam: "+projects.filter(p=>p.steam).length+
-   ". "+(steamOK?"Steam загружен.":"Steam пока недоступен.")+
-   " Это не подтверждённые сделки.";
+  log("Загружено записей RSS: "+projects.length,"green");
+  await loadSteam();
+  attachSteam();
+  const matches=projects.filter(p=>p.steam).length;
+  log("Возможных совпадений Steam: "+matches,"blue");
+  setProgress(100);
+  status.textContent="Загрузка завершена. Проектов: "+projects.length+". Возможных совпадений: "+matches+".";
+  renderDeals();
+  updateStats();
  }catch(e){
-  status.textContent="Ошибка загрузки: "+e.message+". Проверь RSS-файлы в папке data.";
- }finally{
-  btn.disabled=false;start.disabled=false;
+  status.textContent="Ошибка загрузки: "+e.message;
+  log("Ошибка загрузки: "+e.message,"red");
+  setProgress(0);
  }
 }
-
-function renderHistory(){
- const box=document.getElementById("history");
- if(!state.history.length){
-  box.textContent="История пока пустая.";
-  return;
- }
- box.innerHTML=state.history.slice(0,20).map(x=>`
-  <div class="flip">
-   <div class="flip-top"><span class="flip-title">${esc(x.title)}</span><span class="tag">${esc(x.score)}/100</span></div>
-   <div class="flip-detail">${esc(x.date)}</div>
-  </div>
- `).join("");
+async function startScan(){
+ if(scanning)return;
+ scanning=true;
+ document.getElementById("terminalStart").disabled=true;
+ document.getElementById("topStart").disabled=true;
+ log("Запущена проверка доступных источников.","blue");
+ document.getElementById("terminalStatus").textContent="Выполняется загрузка...";
+ updateStats();
+ await loadFeeds();
+ log("Проверка завершена. Покупки и продажи не выполнялись.","green");
+ scanning=false;
+ document.getElementById("terminalStart").disabled=false;
+ document.getElementById("topStart").disabled=false;
+ updateStats();
 }
-
-document.querySelectorAll(".tab").forEach(button=>{
- button.addEventListener("click",()=>{
-  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
-  document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
-  button.classList.add("active");
-  document.getElementById(button.dataset.page).classList.add("active");
- });
-});
-
+function showPage(name){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.page===name));
+ const page=document.getElementById("page-"+name);
+ if(page)page.classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.goto)));
+document.getElementById("topStart").addEventListener("click",()=>{showPage("terminal");startScan();});
+document.getElementById("terminalStart").addEventListener("click",startScan);
+document.getElementById("reloadDeals").addEventListener("click",loadFeeds);
+document.getElementById("dealSearch").addEventListener("input",renderDeals);
+document.getElementById("dealCategory").addEventListener("change",renderDeals);
 document.getElementById("menuButton").addEventListener("click",()=>{
- alert("Используй вкладки Обзор, Терминал, Сделки, Финансы и Тариф.");
+ const tabs=document.querySelector(".tabs");
+ tabs.scrollIntoView({behavior:"smooth",block:"center"});
 });
-
-document.getElementById("startBtn").addEventListener("click",()=>{
- document.querySelector('[data-page="terminal"]').click();
- loadFeeds();
+document.getElementById("chartDays").addEventListener("click",()=>{
+ document.getElementById("chartDays").classList.add("active");
+ document.getElementById("chartWeeks").classList.remove("active");
+ document.getElementById("chartDescription").textContent="Показана активность анализов за последние 7 дней.";
+ renderChart();
 });
-document.getElementById("loadBtn").addEventListener("click",loadFeeds);
-document.getElementById("search").addEventListener("input",renderProjects);
-document.getElementById("category").addEventListener("change",renderProjects);
-
-document.getElementById("projects").addEventListener("click",e=>{
- const b=e.target.closest("button[data-action]");
- if(!b)return;
- const p=projects.find(x=>x.id===b.dataset.id);
- if(!p)return;
- if(b.dataset.action==="analyze")analyze(p.id);
- if(b.dataset.action==="compare")compare(p.id);
- if(b.dataset.action==="open"&&p.link)window.open(p.link,"_blank","noopener");
+document.getElementById("chartWeeks").addEventListener("click",()=>{
+ document.getElementById("chartWeeks").classList.add("active");
+ document.getElementById("chartDays").classList.remove("active");
+ document.getElementById("chartDescription").textContent="Для недельного графика пока недостаточно накопленной истории. Показаны последние 7 дней.";
+ renderChart();
 });
-
-document.getElementById("topupBtn").addEventListener("click",()=>{
- alert("Это демонстрационный кабинет. Реальное пополнение пока не подключено.");
-});
-document.getElementById("withdrawBtn").addEventListener("click",()=>{
- alert("Вывод средств пока не подключён. Баланс является демонстрационным.");
-});
-
-document.getElementById("calculateBtn").addEventListener("click",()=>{
- const buyEl=document.getElementById("buy");
- const sellEl=document.getElementById("sell");
- const feesEl=document.getElementById("fees");
- const out=document.getElementById("calcResult");
- out.classList.remove("hidden");
- const values=[buyEl.value,sellEl.value,feesEl.value];
- const [buy,sell,fees]=values.map(Number);
- if(values[0]===""||values[1]===""||values[2]===""||
-    [buy,sell,fees].some(x=>!Number.isFinite(x)||x<0)){
-  out.textContent="Проверь введённые значения.";
-  return;
- }
- const diff=sell-buy-fees;
- out.innerHTML="Расчётная разница: <b>"+diff.toFixed(2)+" ₽</b><br>"+
-  (diff>0?"Математически положительная разница.":"Положительной разницы нет.")+
-  "<br><span class='description'>Это не подтверждённая прибыль и не сделка.</span>";
-});
-
 updateBalance();
-renderHistory();
+updateStats();
+loadFeeds();
 </script>
 </body>
 </html>
